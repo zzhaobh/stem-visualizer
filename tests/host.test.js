@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 const mod = await import('../index.js').catch(()=>({}));
 
 test('Host exposes supported wire schema without relaxing authoritative validator', async () => {
@@ -13,7 +14,10 @@ test('Host exposes supported wire schema without relaxing authoritative validato
 test('Host binds the tool to the exact receiving agent through the bundled skill entry',async()=>{
   assert.equal(typeof mod.apply,'function');
   let tool,provider; const calls=[];
-  const ctx={tools:{register(x){tool=x;}},skills:{registerProvider(create){provider=create({signal:new AbortController().signal});}},workingDirectory:{ensure:async()=>'/tmp'},fs:{processPathFromHostPath:x=>x},sandboxPolicy:{resolve:()=>({mode:'read-only',workspaceRoot:'/tmp'})},subprocess:{}};
+  // The checkout is outside its tests subdirectory on every platform.
+  const checkout = fileURLToPath(new URL('../', import.meta.url));
+  const tests = fileURLToPath(new URL('./', import.meta.url));
+  const ctx={tools:{register(x){tool=x;}},skills:{registerProvider(create){provider=create({signal:new AbortController().signal});}},workingDirectory:{ensure:async()=>checkout},fs:{processPathFromHostPath:x=>x},sandboxPolicy:{resolve:()=>({mode:'read-only',workspaceRoot:checkout})},subprocess:{}};
   ctx.effect=fn=>fn();
   mod.apply(ctx,{},{operations:{run:async(...args)=>{calls.push(args);return []}}});
   assert.equal(tool.name,'gif_creator'); assert.equal(provider.name,'stem-visualizer');
@@ -26,7 +30,7 @@ test('Host binds the tool to the exact receiving agent through the bundled skill
   await assert.rejects(()=>tool.execute({action:'list'},{signal:new AbortController().signal}),/session/);
   assert.deepEqual(await tool.execute({action:'list'},{agent:{session:{id:'s'}},signal:new AbortController().signal}),[]);
   assert.equal(calls[0][0],'s');
-  ctx.sandboxPolicy.resolve=()=>({mode:'workspace-write',workspaceRoot:process.cwd()});
+  ctx.sandboxPolicy.resolve=()=>({mode:'workspace-write',workspaceRoot:tests});
   await assert.rejects(()=>tool.execute({action:'create'},{agent:{session:{id:'s'}},signal:new AbortController().signal}),/workspace-write boundary/);
 });
 test('Managed renderer uses bounded batch stdin, no shell and checks exit',async()=>{
@@ -41,7 +45,8 @@ test('Managed renderer uses bounded batch stdin, no shell and checks exit',async
   assert.equal(JSON.parse(spec.stdio.stdin.data).animationEngine,'celluloid');
   await assert.rejects(()=>mod.createManagedRenderer(ctx,{animationEngine:'user-code'})({storyboard:{},outputDir:'/tmp/out',theme:'light'}),/animationEngine/);
   await mod.createManagedRenderer(ctx,{python:'/python',manimPython:'/manim-python'})({storyboard:{scenes:[{layout:'technical'}]},outputDir:'/tmp/out',theme:'light'});
-  assert.equal(spec.argv[0],'/manim-python');assert.ok(spec.argv[2].endsWith('/manim_backend.py'));
+  assert.equal(spec.argv[0],'/manim-python');
+  assert.equal(spec.argv[2], fileURLToPath(new URL('../renderer/manim_backend.py', import.meta.url)));
   assert.equal(Object.hasOwn(JSON.parse(spec.stdio.stdin.data),'animationEngine'),false);
   handle.done=Promise.resolve({exitCode:1,signal:null});await assert.rejects(()=>mod.createManagedRenderer(ctx,{python:'/python'})({storyboard:{},outputDir:'/tmp/out',theme:'light',signal:new AbortController().signal}),/Renderer failed/);
 });
