@@ -1,19 +1,53 @@
 # Install STEM Visualizer
 
-## Standalone HTML skill
+## Install the standalone skill
 
-1. Inspect the checkout and [SKILL.md](SKILL.md). For custom animation, ordinary Python 3.9+ runs the authoring library. For JSON storyboards, Node.js 20+ is sufficient. Either path produces a standalone HTML document. No npm install, native rendering dependencies or DSH configuration are required.
-2. If the user requests installation, choose one supported skills directory. From the repository, run `node scripts/export-skill.mjs /absolute/path/to/project/.agents/skills` with the chosen parent. Preserve any same-name installation and compare with a staged export. For direct development, use the checkout without installing.
-3. Set `skill` to the absolute directory printed by the exporter or the checkout root. From an unrelated writable workspace, choose a sample and a new output name.
+When the user asks you to install STEM Visualizer, perform these steps yourself. Use the standalone HTML skill by default. Leave host profiles, project dependencies and system packages untouched.
+
+1. **Choose one destination.** Before changing directories, resolve the user's project root and check which skills folders your agent actually scans. Honor the requested scope. Prefer the project's `.agents/skills` if supported. For a personal install, use the current agent's configured skills folder, such as `~/.codex/skills` or `~/.dsh/skills`. Set `skills_parent` to the absolute path of that folder, excluding `stem-visualizer`. If you cannot identify a supported location, ask for the missing host or directory.
+2. **Check for an existing skill.** If `stem-visualizer` is already active or the target exists, preserve it. For a trusted standalone copy, use its directory as `skill` and go straight to verification. If the copy is incomplete or differs from the requested version, compare with a temporary export and report the differences before replacing anything. Avoid duplicate installations.
+3. **Get the source.** Check `node --version` for Node.js 20+. If unavailable, report the prerequisite before changing the user's environment. Reuse a trusted checkout or run the following in a fresh temporary directory. The command examples use a POSIX shell. Adapt paths and variable syntax to the local shell.
 
 ```sh
-python3 -I "$skill/examples/moe.py" moe.html
-node "$skill/scripts/stem-visualizer.mjs" render --input "$skill/examples/spark.json" --output-dir "$PWD/first-spark"
-node "$skill/scripts/verify-html.mjs" moe.html first-spark/animation.html
+git clone --depth 1 --branch main https://github.com/zzhaobh/stem-visualizer.git
+cd stem-visualizer
 ```
 
-4. Run the [browser check](docs/html-authoring.md) and open the actual output. Try changing Top-K and verify the number of expert assignments. Confirm agent discovery separately from generation and playback.
-5. Only for GIF output, use [isolated Python environments](docs/environment.md) and `render --format gif`. Review a setup dry run and explain downloads before requesting authorization. Native package changes require separate permission. Keep host Python and project training environments untouched.
+4. **Export once.** Inspect [SKILL.md](SKILL.md) and [the exporter](scripts/export-skill.mjs) in that checkout. Run the command below with the parent selected in step 1. No npm install is needed.
+
+```sh
+skill="$(node scripts/export-skill.mjs "$skills_parent")" && test -s "$skill/SKILL.md"
+```
+
+The exporter creates `stem-visualizer/`. Keep the absolute path in `skill` for the next commands. If each command runs in a new shell, print the path with `echo "$skill"` in the export step and reuse it explicitly. If the command fails, diagnose the error. Never delete an existing directory to make the export succeed.
+
+## Verify the installed copy
+
+In a fresh writable folder outside the checkout and skills directory, run **one** demo using the installed path. Keep the result somewhere the user can open after cleanup. Choose a new output name if needed.
+
+With Python 3.9+ and its standard library, generate the wavelength experiment.
+
+```sh
+python3 -I "$skill/examples/waves.py" waves.html
+demo="$PWD/waves.html"
+```
+
+If Python is unavailable, use the Node.js storyboard instead.
+
+```sh
+node "$skill/scripts/stem-visualizer.mjs" render --input "$skill/examples/spark.json" --output-dir "$PWD/first-spark"
+demo="$PWD/first-spark/animation.html"
+```
+
+Check that the HTML file is nonempty. With Chrome, Chromium or Edge available, run the [browser check](docs/html-authoring.md).
+
+```sh
+test -s "$demo" && node "$skill/scripts/verify-html.mjs" "$demo"
+```
+
+Check your agent's skill list for `stem-visualizer`. Report the installation path, a link to the demo, the browser check result and whether the skill is visible in this session. If discovery needs a reload, explain how to refresh it. If you could not run a check, mark it unverified.
+
+For GIF output only, see [isolated Python environments](docs/environment.md) and `render --format gif`. Review a setup dry run and explain downloads before requesting authorization. Native package changes require separate permission. Keep host Python and project training environments untouched.
 
 ## Optional DSH Host integration
 

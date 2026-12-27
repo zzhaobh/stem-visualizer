@@ -6,7 +6,29 @@
 
 Use the [standalone Agent Skill](SKILL.md) to turn a question and a source into a visual explanation, or author a figure yourself in Python or JSON. Each interactive figure is a **single offline HTML file** with inline SVG. Readers can open it in a browser without installing anything. GIF rendering and the DeepSeek Harness adapter are optional.
 
-[Animated examples](#animated-examples) · [Try the gallery](#try-the-gallery) · [Use the skill](#use-the-agent-skill) · [Author in Python](docs/html-authoring.md) · [Design a math experiment](docs/math-intuition.md)
+[Install with AI](#install-with-ai) · [Animated examples](#animated-examples) · [Try the gallery](#try-the-gallery) · [Manual setup](#use-the-agent-skill) · [Author in Python](docs/html-authoring.md) · [Design a math experiment](docs/math-intuition.md)
+
+## Install with AI
+
+Copy **one** prompt into a coding agent that can run local commands and load Agent Skills. Your agent handles the setup and gives you an HTML demo to open.
+
+```text
+Install https://github.com/zzhaobh/stem-visualizer as a standalone Agent Skill.
+Follow INSTALL_FOR_AI.md in the repo. Prefer this project's skills directory,
+otherwise use your personal skills directory. Preserve existing installations.
+Run the offline demo, share its file path and confirm whether you can see the skill.
+```
+
+**中文安装指令**　复制下面这段话发给你的 AI 编程助手即可。
+
+```text
+请帮我安装 https://github.com/zzhaobh/stem-visualizer 的独立 Skill。
+按仓库里的 INSTALL_FOR_AI.md 自动完成安装。优先安装到当前项目，
+如果不支持项目级安装，就用你自己的用户级技能目录。保留已有安装和本地修改。
+运行离线示例，发给我 HTML 文件链接，并告诉我你是否已识别这个 Skill。
+```
+
+The [installation guide for agents](INSTALL_FOR_AI.md) uses Node.js 20+ to export the skill. Python 3.9+ enables custom scenes. The default setup skips npm installs, native GIF dependencies and DSH configuration.
 
 ## Animated examples
 
@@ -41,7 +63,7 @@ The eight examples use Chinese labels and synthetic inputs. Each HTML file also 
 
 ## Use the Agent Skill
 
-From a reviewed checkout, run the exporter with Node.js 20+ and the parent skills directory recognized by your agent.
+For manual setup, run the exporter from a reviewed checkout with Node.js 20+ and the parent skills directory recognized by your agent.
 
 ```sh
 node scripts/export-skill.mjs /absolute/path/to/project/.agents/skills
