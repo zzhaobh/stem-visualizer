@@ -1,5 +1,5 @@
 - insert:
-    - id: dsh-stem-gif-creator
-      name: dsh-stem-gif-creator
+    - id: stem-visualizer
+      name: stem-visualizer
       config:
         animationEngine: matplotlib

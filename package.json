@@ -1,18 +1,76 @@
 {
-  "name": "dsh-stem-gif-creator",
+  "name": "stem-visualizer",
   "version": "0.1.0",
-  "description": "Show the insight with GIF. Source-grounded animated STEM explanations for DeepSeek Harness.",
+  "description": "Standalone interactive HTML animations for STEM, with Python authoring, optional GIF rendering and a DeepSeek Harness adapter.",
   "license": "MIT",
   "author": "zzhaobh",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "repository": { "type": "git", "url": "git+ssh://git@github.com/zzhaobh/dsh-STEM-gif-creator.git" },
-  "homepage": "https://github.com/zzhaobh/dsh-STEM-gif-creator",
-  "bugs": "https://github.com/zzhaobh/dsh-STEM-gif-creator/issues",
-  "keywords": ["dsh", "stem", "gif", "manim", "deepseek", "animation", "education"],
-  "exports": { ".": "./index.js" },
-  "files": ["index.js", "skill.js", "runtime.js", "operations.js", "schema.js", "dsl.js", "authoring.js", "assets/*.md", "cordis.patch.yml", "renderer/*.py", "renderer/requirements*.txt", "scripts/*.mjs", "examples/*.json", "docs/*.md", "README.md", "INSTALL_FOR_AI.md", "LICENSE"],
-  "scripts": { "test": "node --test tests/*.test.js", "doctor": "node scripts/doctor.mjs", "setup:python": "node scripts/setup-python.mjs" },
-  "devDependencies": { "ajv": "8.20.0" },
-  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/zzhaobh/stem-visualizer.git"
+  },
+  "homepage": "https://github.com/zzhaobh/stem-visualizer",
+  "bugs": "https://github.com/zzhaobh/stem-visualizer/issues",
+  "keywords": [
+    "dsh",
+    "stem",
+    "gif",
+    "manim",
+    "deepseek",
+    "animation",
+    "education",
+    "html",
+    "svg",
+    "python",
+    "agent-skill"
+  ],
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "SKILL.md",
+    "index.js",
+    "skill.js",
+    "runtime.js",
+    "operations.js",
+    "schema.js",
+    "dsl.js",
+    "authoring.js",
+    "assets/*.md",
+    "cordis.patch.yml",
+    "renderer/*.py",
+    "renderer/requirements*.txt",
+    "scripts/*.mjs",
+    "examples/*.json",
+    "docs/*.md",
+    "docs/assets/*.svg",
+    "docs/assets/*.gif",
+    "README.md",
+    "CONTRIBUTING.md",
+    "INSTALL_FOR_AI.md",
+    "LICENSE",
+    "renderer/html.mjs",
+    "stemviz/*.py",
+    "stemviz/player.html",
+    "examples/*.py"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "doctor": "node scripts/doctor.mjs",
+    "setup:python": "node scripts/setup-python.mjs",
+    "test:browser": "node --test tests/player.browser.mjs",
+    "test:python": "python3 -m unittest discover -s tests -p test_stemviz.py"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "playwright-core": "1.66.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
 }

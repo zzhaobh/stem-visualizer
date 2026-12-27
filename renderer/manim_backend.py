@@ -162,19 +162,25 @@ def prepare_output_dir(path: str | Path) -> Path:
     return resolved
 
 
-def _draw_manim(story: dict, model: SparkModel, mp4: Path, theme_name: str) -> str:
-    # Imports stay local so validation and conservation tests need no native stack.
+def _manim_font() -> str:
     import manimpango
-    from manim import (AnimationGroup, DOWN, UP, FadeIn, FadeOut, Line,
-                       MoveAlongPath, RoundedRectangle, Scene, Text, Transform,
-                       VGroup, tempconfig)
-    palette = THEMES[theme_name]
+
     available = set(manimpango.list_fonts())
     configured = os.environ.get('GIF_CREATOR_MANIM_FONT')
     candidates = (configured,) if configured else ('Noto Sans CJK SC', 'Noto Sans SC', 'Microsoft YaHei', 'WenQuanYi Zen Hei', 'Hiragino Sans GB', 'Heiti SC')
     font = next((name for name in candidates if name in available), None)
     if font is None:
         raise RuntimeError('Chinese Text requires an installed CJK Pango family; set GIF_CREATOR_MANIM_FONT (for example Noto Sans CJK SC). Fonts are not bundled.')
+    return font
+
+
+def _draw_manim(story: dict, model: SparkModel, mp4: Path, theme_name: str) -> str:
+    # Imports stay local so validation and conservation tests need no native stack.
+    from manim import (AnimationGroup, DOWN, UP, FadeIn, FadeOut, Line,
+                       MoveAlongPath, RoundedRectangle, Scene, Text, Transform,
+                       VGroup, tempconfig)
+    palette = THEMES[theme_name]
+    font = _manim_font()
     scene_spec = story["scenes"][0]
     duration = scene_spec["durationSeconds"]
     hold = scene_spec["technical"]["finalHoldSeconds"]
@@ -458,6 +464,16 @@ def render_storyboard(storyboard: Any, output_dir: str | Path, theme: str = "lig
 
 
 def main() -> int:
+    if sys.argv[1:] == ["--doctor"]:
+        import av, manim, matplotlib, PIL
+
+        report = {"version": manim.__version__}
+        try:
+            report["font"] = _manim_font()
+        except RuntimeError as error:
+            report["error"] = str(error)
+        print(json.dumps(report))
+        return 0
     raw = sys.stdin.buffer.read(MAX_ENVELOPE_BYTES + 1)
     if len(raw) > MAX_ENVELOPE_BYTES:
         raise ValueError("input envelope exceeds 256 KiB")

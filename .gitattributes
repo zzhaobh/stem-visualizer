@@ -1,0 +1,2 @@
+# Python reads the player with universal newlines. Keep the Node template identical.
+stemviz/player.html text eol=lf

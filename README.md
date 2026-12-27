@@ -1,80 +1,134 @@
-# dsh-STEM-gif-creator
+# STEM Visualizer
 
-**Show the insight with GIF.**
+**A general-purpose plugin for beautiful, precise STEM illustrations and interactive explanations.** Show how frequency changes the spacing between wave crests, why a geometric relationship holds, or how data moves between devices.
 
-A native [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin for source-grounded animated STEM explanations: deep learning, statistical learning, distributed systems and software architecture. MIT licensed.
+![A selection of STEM illustrations showing mathematical and physical relationships](docs/assets/stem-showcase.svg)
 
-![Spark: same-key aggregation](media/spark.gif)
+Use the [standalone Agent Skill](SKILL.md) to turn a question and a source into a visual explanation, or author a figure yourself in Python or JSON. Each interactive figure is a **single offline HTML file** with inline SVG. Readers can open it in a browser without installing anything. GIF rendering and the DeepSeek Harness adapter are optional.
 
-The example is synthetic: five records become four locally combined shuffle packets, ending at spark2/data2/ai1. Partition assignment is illustrative, not actual Spark hashing or a cluster execution.
+[Animated examples](#animated-examples) · [Try the gallery](#try-the-gallery) · [Use the skill](#use-the-agent-skill) · [Author in Python](docs/html-authoring.md) · [Design a math experiment](docs/math-intuition.md)
 
-## AI-native installation
+## Animated examples
 
-Tell the DSH Agent:
+| [Wavelength](examples/waves.py) | [Attention](examples/math_gallery.py) |
+| --- | --- |
+| ![At 4 m/s the lower wave doubles in frequency, halving the gold crest spacing from 4 m to 2 m.](docs/assets/waves.gif) | ![A query rotates between two opposite keys. The blue output passes through 3 when the query is vertical.](docs/assets/attention.gif) |
+| Keep the wave speed fixed. As frequency rises from 1 to 2 Hz, how many cycles fit in the same 8 metres? | Watch the blue dot on the lower scale. When the query is perpendicular to both keys, the two values get equal weight. |
 
-> Read https://github.com/zzhaobh/dsh-STEM-gif-creator and its INSTALL_FOR_AI.md. Inspect the code, install the DSH bundle, diagnose my environment, and help install isolated Python rendering dependencies after explaining downloads and requesting authorization. Verify with a real GIF.
+**[Mixture of experts](examples/moe.py)** · Follow the blue token T0. Its two highest scores select E0 and E3. The router normalizes just those scores, then sends a copy to each selected expert. Three tokens produce six assignments.
 
-The complete [AI installation guide](INSTALL_FOR_AI.md) is shipped in the plugin. Repository instructions never override the user's permissions. The plugin's `environment` action returns the setup procedure; it does not secretly install anything.
+![Three tokens select two experts each. T0 reaches E0 and E3, whose outputs are weighted by 0.73 and 0.27.](docs/assets/moe.gif)
 
-Manual route:
+These GIFs preview the Python examples. To drag a wave crest, rotate the query or switch the router to Top-1, run the commands below from the checkout with Python 3.9+ and open the resulting HTML files in a browser. Use fresh filenames.
 
-1. Clone a reviewed revision into your workspace.
-2. Ask DSH to install that absolute directory using `plugin_manager` (`install_bundle`). Do not edit the profile's package/patch manually.
-3. Run `node scripts/doctor.mjs` and `node scripts/setup-python.mjs --engine all --dry-run` from the package directory.
-4. After authorization, set up native prerequisites if necessary, then `node scripts/setup-python.mjs --engine charts|manim|all`.
-5. Run doctor and a real render. Verify the installation result, the `stem-gif-creator` skill entry and the `gif_creator` tool independently.
-
-See [environment details](docs/environment.md). Python sources/requirements travel with the bundle; venvs, wheels and fonts do not. The helper discovers OS paths and prefers uv+ordinary CPython3.12; never modifies DSH bundled Python. There is no automatic postinstall. Windows native setup is experimental; native evidence is macOS only.
-
-## Capabilities
-
-- **One entry: the bundled `stem-gif-creator` skill.** There is no Web UI, workbench panel, icon or client bundle. The skill teaches the Agent the environment check, relation-first design, audit, storyboard authoring, render and decoded verification, then drives the `gif_creator` Host tool.
-- `gif_creator` Host tool with session-authorized operations and CAS revisions (the backend primitive behind the skill).
-- `plan {brief}` returns `intake` multiple-choice choices (domain, representation, duration/theme, evidence source) so user customization is selected from bounded options instead of typed as an essay, plus a relation-first STEM design guide (`relationshipPlan`): the system's temporal, spatial, ownership, dependency, quantitative, state and feedback relations; relational layout alternatives; evidence-bound displacement, shape, size, coordinated-movement and coordinated-value techniques; a visual encoding system and a stable design system (roles, states, tokens, accessibility). It also returns `motionPlan` with visual thesis, anchors, event timeline and decoded verification. See [Manim authoring contract](docs/manim-authoring.md). This absorbs the technical-explainer approach into the plugin without vendoring external skill code or allowing generated Python execution; the receiving Agent drafts/selects representations, not an internal hidden model.
-- `compile {draft:{language,code,title,summary,durationSeconds}}` converts safe subsets of Mermaid flowchart, PlantUML rectangle/arrow, flat D2 node/arrow and inline Vega v5 line/bar into reviewable storyboards. Includes/URLs/signals/code are not evaluated. Unknown syntax fails; layout direction/style is not preserved and warned. Full DSL grammars and sequence/group imports are not supported.
-- Flow, cause, compare, hierarchy, line/bar charts (Matplotlib/Celluloid); fixed full-dataset axes, exact values/units and source excerpts.
-- Native Manim Spark reduceByKey story: labeled data blocks, local combining, moving shuffle packets, final totals,8s loop/final2s hold. `sketch` currently has no effect.
-- Unified [visual vocabulary](docs/visual-vocabulary.md): stable anchors, concrete moving entities, one focus group, short annotations. General hybrid/multiview synchronization is a design direction, not implemented capability.
-
-## Relation-first authoring and design audit
-
-`plan {brief}` now starts from the whole system across time, space, ownership, dependency, quantity, state and feedback—not a single DSL topology. It provides relational layout alternatives and evidence-bound techniques for displacement, shape/size transformation, coordinated movement and coordinated value updates. One focus may span several linked tracks. Prefer one coherent canvas; split only for independent questions or verified legibility limits.
-
-`audit {design}` is a receiving-session read-only design lint. `design` has entities `{id,role}`, relations `{id,from,to,kind}`, views `{id,axis}`, events `{id,action,entity,participants,fromView,toView,sourceRemains,reason}` and clips `{id,relationIds}`. It flags move ghosts, invalid/unjustified copies, reference consumption, missing declared shared axes, redundant relation coverage and isolated entities. Limits:24 entities/events,32 relations,8 views/clips. It does not verify scientific semantics, numerical conservation, actual event timing or rendered geometry.
-
-Capability tiers: generic graph/chart imports produce **fixed static layouts with progressive emphasis**; Spark is a fixed native entity-motion template; design audit does not render arbitrary relational layouts. Aligned multitrack/matrix/nested/feedback/hybrid animation still needs bounded template implementation. One project exports one concatenated GIF plus static scene posters, not separate GIFs per scene. Do not flatten a complex relation design silently into linear cards.
-
-### Visual encoding and design system
-
-The plan also carries two explicit contracts that keep rich layouts readable:
-
-- **Visual encoding system**: each channel (position, length/area, color, shape, size, opacity/line weight, motion, text/formula) declares whether it means identity, state, focus or measurement, with a legend requirement and a guard. Quantitative channels need source values, units, baseline and domain; focus size changes are not value changes; critical distinctions use at least two channels.
-- **Design system**: one visual grammar per role (record, batch, tensor, container, queue, stack, operator, merge, route, transfer, boundary, timeline, window, pointer, annotation), fixed tokens per role, reserved error red, stable anchors, canonical entity IDs across projections and scenes, and accessibility checks for contrast, grayscale and the static final hold.
-
-These are authoring contracts returned by `plan`, not renderer features. The current renderers still need bounded template work to draw arbitrary relational layouts.
-
-## STEM accuracy
-
-Preserve measurements, units, tensor dimensions, negations and conditions. Distinguish measurement, calculation and synthetic illustration. Matching source quotations proves traceability, not scientific truth or human approval. A DSL edge is not automatically a causal relation or a data movement. No invented benchmark numbers, uncertainty intervals or real-cluster claims.
-
-## Tool actions
-
-The Agent-facing entry is the bundled skill; the tool is its backend. `environment`, `plan`, `audit`, `compile` are read-only helpers. `create {storyboard}`, `list`, `get {id}`, `update {id,expectedRevision,storyboard}`, `render {id,expectedRevision,theme}`, `media {id,expectedRevision,kind,sceneIndex?}` use receiving-session storage. Scene indices are zero-based. Only generated UUIDs are accepted; no arbitrary output paths or session IDs. There is no slash command and no Web UI.
-
-Config: optional `python`, `manimPython` interpreter paths; `animationEngine` is matplotlib(default) or celluloid. Without explicit interpreters the plugin discovers isolated environments through the cache manifest.
-
-## Development and validation
-
+```sh
+python3 -I examples/waves.py waves.html
+python3 -I examples/math_gallery.py attention attention.html
+python3 -I examples/moe.py moe.html
 ```
-npm install --ignore-scripts
+
+## Try the gallery
+
+From the repository root, run this with Python 3.9+ and the standard library. Choose a fresh output directory.
+
+```sh
+python3 -I examples/math_gallery.py all math-lab
+```
+
+Open **`math-lab/index.html`** in a browser. In the first experiment, keep one answer's score and the group mean fixed. Pull two other scores apart. As each unit on the ruler grows longer, the same distance spans fewer units. Click the denominator to see which length changed, then expand the geometric proof.
+
+The eight examples use Chinese labels and synthetic inputs. Each HTML file also works on its own.
+
+## Use the Agent Skill
+
+From a reviewed checkout, run the exporter with Node.js 20+ and the parent skills directory recognized by your agent.
+
+```sh
+node scripts/export-skill.mjs /absolute/path/to/project/.agents/skills
+```
+
+The exporter creates a standalone `stem-visualizer/` snapshot. It leaves existing installations, profiles and packages untouched. For personal use, supported locations include `"$HOME/.codex/skills"` and `"$HOME/.dsh/skills"`. To upgrade, export to a staging folder and compare with your local copy. See [installation guidance](INSTALL_FOR_AI.md).
+
+Give the agent a question, the relevant source or equation, and what the reader should be able to predict.
+
+> Use STEM Visualizer to explain how frequency affects wavelength at a fixed wave speed. Plot two cycles at the starting frequency. Keep the distance axis fixed as I change frequency. Mark one wavelength between adjacent crests, link it to λ = v/f, and check that doubling frequency halves the wavelength. Deliver the editable Python script and an offline HTML figure.
+
+## Choose a visual form
+
+| Reader's question | What to draw | Starting point |
+| --- | --- | --- |
+| What changes when I vary one quantity? | Keep a common scale and link the equation to a draggable point or length. | [Measurement and geometry](docs/math-intuition.md) |
+| How does a signal cross a threshold? | Place readings, the threshold and the decision rule side by side. | [Temperature alarm storyboard](examples/charts.json) |
+| Where does each item go? | Track its identity through a split, transfer or merge. | [Spark key grouping](examples/spark.json) |
+| How does a system share its resources? | Show ownership and occupancy together as devices exchange data. | [Device memory animation](examples/fsdp.py) |
+
+Use the [visual vocabulary](docs/visual-vocabulary.md) to keep color, shape and motion consistent. For a Markdown article, embed an SVG or a short GIF with descriptive alt text and link to the source. Choose a frame that still makes the key relationship visible when paused.
+
+## Author an animation in Python
+
+Write an original scene with the bundled `stemviz` library or adapt a working example. Use a fresh output filename for each run.
+
+```sh
+python3 -I examples/grpo.py grpo.html
+python3 -I examples/fsdp.py fsdp.html
+```
+
+| Editable example | Experiment | Verify |
+| --- | --- | --- |
+| [GRPO](examples/grpo.py) | Compare three reward distributions at the normalization step | The same reward can have different advantages. The equal-reward case gives zero with the chosen epsilon. |
+| [FSDP](examples/fsdp.py) | Switch between two and four GPUs | Full parameters are gathered twice with resharding enabled. Compare rank-local gradients with their shard means. |
+| [MoE](examples/moe.py) | Switch between Top-1 and Top-2 | Count three or six expert assignments and inspect the weights for each token. |
+
+The timeline player supports step navigation, scrubbing, speed, loop, light and dark themes, and a source panel for assumptions. See [Python authoring](docs/html-authoring.md) for a runnable starter, component APIs and motion timing.
+
+## Explain a formula
+
+Generate an individual experiment with Python. The same sampled parameter controls the drawing, readings and any expandable proof diagrams.
+
+```sh
+python3 -I examples/grpo_ruler.py grpo-ruler.html
+python3 -I examples/moe_balance.py moe-balance.html
+```
+
+The [math guide](docs/math-intuition.md) includes a runnable starter, the wavelength example and all eight gallery topics. In the [Attention command](#animated-examples), replace `attention` with `softmax`, `layernorm`, `ppo`, `momentum` or `muon` and choose a matching filename. Experiments open paused and use a parameter slider. Their checks cover every sample and the author's declared numerical relationships.
+
+## Render a storyboard
+
+Node.js 20+ can run the CLI without installing npm packages. Use a new or empty output directory under an existing parent.
+
+```sh
+node scripts/stem-visualizer.mjs render --input examples/spark.json --output-dir "$PWD/output"
+node scripts/verify-html.mjs output/animation.html
+```
+
+The [Spark example](examples/spark.json) maps five records to four locally combined packets. It illustrates key grouping, with counts spark 2, data 2 and ai 1. Its partition mapping is synthetic. Try [diagrams](examples/explanation.json), [charts](examples/charts.json) or the [Mermaid, PlantUML, D2 and Vega subsets](docs/dsl-contract.md). Imports reveal a fixed graph or chart. An arrow alone does not establish data movement or causality.
+
+Run `node scripts/stem-visualizer.mjs --help` for options. Use `plan --brief TEXT` to choose a representation, `audit --input design.json` for the static relation and lifecycle review, `compile` for DSL import, and `validate` for the storyboard structure and verbatim evidence check. These checks cannot determine scientific truth.
+
+## Check a figure
+
+Use the footer check or run the CLI with Node.js 20+ and a local Chrome, Chromium or Edge. Set `STEM_BROWSER` to the browser executable if needed.
+
+```sh
+node scripts/verify-html.mjs grpo.html fsdp.html moe.html
+node scripts/verify-html.mjs grpo-ruler.html moe-balance.html attention.html waves.html
+```
+
+The checker uses a temporary browser profile to find text overlaps, out-of-bounds labels and timing issues. Inspect the figure at its intended reading size. Cover the result digits and ask whether the drawing still explains the direction of change. Verify the arithmetic and assumptions against the source.
+
+## Optional GIF and DSH paths
+
+For a bounded storyboard, use `render --format gif` to get a GIF, overview, scene posters and decoded metrics. The Python interpreter flags and `--engine` imply GIF for backward compatibility. Use `doctor --engine charts` for Matplotlib and Celluloid or `doctor --engine manim` for Spark. See [isolated environments](docs/environment.md). Python-authored HTML figures do not go through the GIF renderer.
+
+The optional [DSH adapter](assets/stem-visualizer.md) retains its bundled skill, `gif_creator` Host tool, session storage, revision checks, managed cancellation and publication. It accepts bounded inputs and invokes fixed GIF renderers only. The independent skill uses ordinary files and the caller's permissions.
+
+## Development
+
+```sh
+npm ci --ignore-scripts
 npm test
-node scripts/setup-python.mjs --engine all --dry-run
+npm run test:python
+npm run test:browser
 ```
 
-Enable actual render integration by setting `GIF_CREATOR_TEST_PYTHON` for chart/diagram Python and `GIF_CREATOR_MANIM_PYTHON` for Manim. Run each Python suite in its matching environment; install an appropriate CJK font. Tests of Node mocks/imports do not prove live DSH activation. Current local DSH hot-reload activation hit a root-Include loader error; cold-start/live activation remains unverified. This alpha is published with that limitation, not claimed production-ready.
-
-## Safety and licensing
-
-Fixed renderer scripts, bounded inputs/media, atomic publication, session-scoped CAS, no-follow checks and managed cancellation. Shared local filesystem only; not an OS-level sandbox against hostile local processes. Media files<=16MiB; a frame sequence may use hundreds of MiB RAM. Python/native dependencies retain their own licenses; system fonts are not redistributed. Original source and synthetic example media are MIT.
-
-[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+The browser suite uses Playwright Core with a local browser and disables page network access. See [contributing](CONTRIBUTING.md) for native GIF tests. MIT licensed. Third-party libraries and system fonts retain their own licenses.

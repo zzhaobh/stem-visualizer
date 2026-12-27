@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>STEM · 动画</title>
+<style>
+:root{
+  color-scheme:light;--bg:#f4f5f7;--paper:#fff;--ink:#172337;--muted:#58687e;--line:#d9e0ea;--track:#e9eef5;
+  --blue:#235ac7;--teal:#007969;--amber:#a85509;--violet:#7350c6;--rose:#a74473;--cyan:#077596;
+  --grid:#e0e6ed;--shadow:0 10px 44px #17233709;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--bg:#101723;--paper:#182232;--ink:#edf3fc;--muted:#afbed3;--line:#38475e;--track:#2a384e;
+  --blue:#8fb6ff;--teal:#65d9c4;--amber:#ffbb71;--violet:#c2a7ff;--rose:#fca4c9;--cyan:#7bd6ef;--grid:#2e3e54
+}
+:root{
+  --blueSoft:color-mix(in srgb,var(--blue) 10%,var(--paper));--tealSoft:color-mix(in srgb,var(--teal) 10%,var(--paper));
+  --amberSoft:color-mix(in srgb,var(--amber) 10%,var(--paper));--violetSoft:color-mix(in srgb,var(--violet) 10%,var(--paper));
+  --roseSoft:color-mix(in srgb,var(--rose) 10%,var(--paper));--cyanSoft:color-mix(in srgb,var(--cyan) 10%,var(--paper))
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1192px;margin:auto;padding:clamp(12px,3vw,36px)}
+button,select{font:inherit;border:none;background:none;color:inherit;cursor:pointer;border-radius:8px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:hover,select:hover{background:var(--track)}
+button:disabled{opacity:.32;cursor:default;background:none}
+.row,button{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.top{font-size:13px;color:var(--muted);flex-wrap:wrap}
+.top b{font:650 13px var(--mono);letter-spacing:1px;color:var(--blue)}
+.top button{padding:6px 8px}
+.icon{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand{width:24px;height:24px;color:var(--blue)}
+.title{justify-content:space-between;margin:14px 0 22px;flex-wrap:wrap}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.3;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+#variants{display:flex;gap:3px;padding:4px;border-radius:11px;background:var(--track);flex-wrap:wrap}
+#variants:empty{display:none}
+#variants button{font-size:14px;font-weight:560;padding:7px 14px;color:var(--muted)}
+#variants button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #141c3020;color:var(--blue)}
+.sheet{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;background:var(--paper);overflow:hidden}
+.viewport{overflow:auto;background:radial-gradient(var(--grid) .85px,transparent 1px) center/18px 18px;padding:12px 0}
+#canvas{display:block;width:100%;height:auto;font-family:inherit}
+#canvas text{dominant-baseline:central;font-variant-numeric:tabular-nums;user-select:none}
+#canvas .mono{font-family:var(--mono)}
+#canvas [data-hint]{cursor:help}
+#tip{position:fixed;z-index:2;max-width:min(320px,90vw);padding:8px 12px;border-radius:9px;background:var(--ink);color:var(--paper);pointer-events:none;overflow-wrap:anywhere}
+.caption{gap:16px;border-top:1px solid var(--line);padding:16px 26px;min-height:92px}
+#counter{align-self:flex-start;border-radius:10px;background:var(--blueSoft);color:var(--blue);font:700 19px var(--mono);padding:9px 10px}
+#label{font-size:18px;font-weight:680}
+#note{margin:3px 0 0;color:var(--muted);overflow-wrap:anywhere}
+#steps{display:flex;gap:6px;padding:6px 26px 0;overflow-x:auto}
+#steps button{flex:1;white-space:nowrap;justify-content:center;font-size:13px;line-height:1.3;padding:9px;color:var(--muted)}
+#steps button[aria-current=true]{color:var(--blue);background:var(--blueSoft);font-weight:650}
+#position{display:block;appearance:none;background:transparent;cursor:pointer;width:calc(100% - 52px);height:26px;margin:6px 26px 0;accent-color:var(--blue)}
+#position::-webkit-slider-runnable-track{height:5px;border-radius:6px;background:linear-gradient(to right,var(--blue) var(--p),var(--track) var(--p))}
+#position::-webkit-slider-thumb{appearance:none;box-sizing:border-box;background:var(--blue);border:2px solid var(--paper);height:16px;width:16px;border-radius:50%;margin-top:-5.5px;box-shadow:0 0 0 1px var(--blue)}
+#position::-moz-range-track{height:5px;border-radius:6px;background:linear-gradient(to right,var(--blue) var(--p),var(--track) var(--p))}
+.controls{padding:6px 24px 20px;gap:6px}
+.controls button{width:38px;height:38px;justify-content:center}
+.controls select{font-size:14px;padding:7px;color:var(--muted)}
+#play{width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--paper)}
+#play:hover{filter:brightness(1.1)}
+#loop[aria-pressed=true]{background:var(--blueSoft);color:var(--blue)}
+#clock{font:14px var(--mono);color:var(--muted);margin-left:10px;white-space:nowrap}
+footer{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:14px 4px;gap:10px}
+#source{border-top:1px solid var(--line);padding:18px 26px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#issues{color:var(--amber);white-space:pre-wrap;overflow-wrap:anywhere}
+#zoom{display:none}
+@media(min-width:761px) and (max-height:860px){
+  main{max-width:min(1192px,148vh);padding:12px 24px}
+  .title{margin:8px 0 12px}h1{font-size:28px}
+  .caption{min-height:75px;padding:10px 22px}
+  .viewport{padding:4px 0}.controls{padding:0 24px 10px}
+  #steps{padding-top:0}#position{margin-top:2px}
+  footer{margin:8px 4px}
+}
+@media(max-width:760px){
+  .top{gap:5px}.top button{padding:5px}.title{margin:12px 0 16px}.caption{padding:13px;gap:10px;align-items:flex-start}
+  #counter{font-size:15px;padding:7px}#label{font-size:16px}#note{font-size:14px}#steps{padding:4px 12px}
+  #steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-height:124px}
+  #steps button{padding:6px 2px;white-space:normal;overflow-wrap:anywhere}
+  #position{width:calc(100% - 28px);margin:3px 14px}.controls{padding:4px 8px 14px;gap:0}
+  .controls button{width:32px}#play{height:36px;width:36px}#clock{font-size:11px;margin-left:4px}
+  .controls select{font-size:12px;padding:3px}#keys{display:none}#zoom{display:flex}.zoomed #canvas{min-width:920px}
+  #variants button{padding:6px 10px;font-size:13px}
+}
+/* A controlled experiment shares the SVG renderer, theme and source panel. */
+.lab .title{margin-bottom:6px}
+#prediction{margin:0 0 18px;font-size:16px;color:var(--muted)}
+.lab .sheet{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(330px,1fr)}
+.lab .viewport{min-width:0;align-self:center;background:var(--paper)}
+.lab #source,.lab #scrub{grid-column:1/-1}
+.lab svg text{user-select:none;dominant-baseline:central;font-variant-numeric:tabular-nums}
+.lab .mono{font-family:var(--mono)}
+#math{background:color-mix(in srgb,var(--bg) 54%,var(--paper));border-left:1px solid var(--line);padding:26px;align-content:center;min-width:0}
+#equation,.fraction{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+#equation{font:italic 28px/1.25 Georgia,serif;margin:0 0 14px}
+.fraction{flex-direction:column;gap:2px}
+.fraction button{justify-content:center;width:100%}
+.fraction button:first-child{border-bottom:1.5px solid var(--ink);border-radius:0}
+#math small{color:var(--muted);display:block;text-align:center;margin-bottom:10px}
+#math .reading{width:100%;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 5px;font-weight:600;font-size:14px}
+#math output,#scrub output{font:600 17px var(--mono)}
+#math [aria-pressed=true]{background:var(--track);outline:1px solid currentColor}
+.lab g[data-term]{cursor:pointer}
+.lab g[data-drag]{cursor:grab;touch-action:none}
+.lab .dim{opacity:.17}
+#insight{min-height:4.7em;margin:15px 0 0}
+#scrub{display:flex;gap:22px;align-items:center;padding:16px 24px;border-top:1px solid var(--line)}
+#scrub button{padding:9px 14px;border:1px solid var(--line)}
+#scrub #demo{background:var(--teal);color:var(--paper);min-width:88px;justify-content:center}
+.lab input[type=range]{width:100%;margin:12px 0 0;accent-color:var(--teal);cursor:ew-resize}
+.lab details{padding:16px 3px;border-bottom:1px solid var(--line)}
+.lab summary{font-weight:650;cursor:pointer;font-size:16px}
+.lab details p{white-space:pre-line;margin:10px 0;max-width:850px}
+.lab details svg{display:block;width:100%;max-width:700px;background:var(--paper);border-radius:14px}
+.lab details label{display:block;max-width:680px;color:var(--muted);margin-top:8px}
+.lab .proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:12px}
+@media(max-width:830px){
+  .lab .sheet,.lab .proof{grid-template-columns:minmax(0,1fr)}
+  .lab .proof{gap:0}
+  #math{order:2;border-top:1px solid var(--line);border-left:0;padding:18px}
+  #scrub{padding:12px 16px;flex-wrap:wrap;gap:8px}
+  #scrub label{flex-basis:100%}
+  #scrub button{padding:6px 12px}
+  #insight{min-height:0}
+  .lab #source{order:3}
+  .lab.zoomed #canvas{min-width:650px}
+  #equation{font-size:24px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="row top">
+    <svg class="brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+    <b id="topic"></b><span class="grow"></span>
+    <button id="zoom" aria-pressed="false">放大</button>
+    <button id="refs" aria-expanded="false" aria-controls="source">依据</button>
+    <button id="theme" title="切换配色" aria-label="切换配色"></button>
+  </div>
+  <div class="row title"><h1></h1><div id="variants" role="group" aria-label="切换参数"></div></div>
+  <section class="sheet" aria-label="交互动画">
+    <div class="viewport"><svg id="canvas" viewBox="0 0 1120 416" role="img"></svg></div>
+    <div class="row caption" aria-live="polite">
+      <span id="counter"></span><div><div id="label"></div><p id="note"></p></div>
+    </div>
+    <nav id="steps" aria-label="选择步骤"></nav>
+    <input id="position" type="range" min="0" step="1" value="0" aria-label="时间轴">
+    <div class="row controls">
+      <button id="back" title="上一步 (←)" aria-label="上一步"></button>
+      <button id="play"></button>
+      <button id="next" title="下一步 (→)" aria-label="下一步"></button>
+      <span id="clock"></span><span class="grow"></span>
+      <select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      <button id="loop" title="循环播放" aria-label="循环播放" aria-pressed="false"></button>
+      <button id="reset" title="回到开始 (Home)" aria-label="回到开始"></button>
+    </div>
+    <div id="source" hidden></div>
+  </section>
+  <footer><span id="badge"></span><span id="keys">空格 播放 / 暂停　 ·　 ← → 逐步查看</span></footer>
+  <div id="issues" role="alert"></div>
+</main>
+<div id="tip" hidden></div>
+<script type="application/json" id="film"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const film = JSON.parse($('film').textContent);
+const canvas = $('canvas');
+const paths = {
+  play:'M6 4L20 12L6 20Z', pause:'M6 4H10V20H6ZM14 4H18V20H14Z',
+  back:'M6 5V19M19 5L9 12L19 19Z', next:'M18 5V19M5 5L15 12L5 19Z',
+  reset:'M4 10A8 8 0 1 1 6 17M4 4V10H10', loop:'M17 2L21 6L17 10M21 6H7Q3 6 3 10M7 22L3 18L7 14M3 18H17Q21 18 21 14',
+  theme:'M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z',
+  refs:'M5 4H19V20H5ZM9 9H15M9 13H14'
+};
+function svg(parent, tag, attrs) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
+  parent.append(el);
+  return el;
+}
+function icon(id, name=id) {
+  const el = svg($(id), 'svg', {viewBox:'0 0 24 24',class:'icon','aria-hidden':true});
+  svg(el, 'path', {d:paths[name],fill:id==='play'?'currentColor':'none'});
+}
+for (const id of ['back','next','reset','loop','theme','refs']) icon(id);
+const palette = /^(?:ink|muted|paper|line|track|bg|(?:blue|teal|amber|violet|rose|cyan)(?:Soft)?)$/;
+function paint(value) {
+  if (value === 'none' || /^#[a-f0-9]{6}$/i.test(value)) return value;
+  if (!palette.test(value)) throw Error('Unknown color: ' + value);
+  return 'var(--'+value+')';
+}
+function drawText(parent, item) {
+  const el = svg(parent,'text',{x:item.x, y:item.y, fill:paint(item.fill || 'ink'),
+    'font-size':item.size ?? 18,'font-weight':item.weight ?? 500,
+    'text-anchor':item.anchor || 'middle',class:item.mono?'mono':''});
+  el.textContent = item.text;
+  if (item.limit != null) el.dataset.limit = item.limit;
+}
+// Only continuous geometry is interpolated. Labels and counts are discrete states.
+const dimensions = ['x','y','x2','y2','w','h','r','rx','ry','opacity'];
+function draw(item, old, t, target=canvas) {
+  const p = {...item};
+  const from = item.start || (old?.type === item.type ? old : null);
+  if (t<1 && from) {
+    for (const k of dimensions) {
+      if (typeof from[k]==='number' && typeof p[k]==='number') p[k] = from[k]+(p[k]-from[k])*t;
+    }
+    if (item.arc) p.y += 4*item.arc*t*(1-t);
+  }
+  const {x,y,w,h,r,x2,y2} = p;
+  const g = svg(target, 'g', {'data-key':p.id,opacity:(p.opacity ?? 1) * (from ? 1 : t)});
+  if (p.term) g.dataset.term = p.term;
+  if (p.drag) g.dataset.drag = 'true';
+  if (p.hint) g.dataset.hint = p.hint;
+  const style = {fill:paint(p.fill ?? 'none'),stroke:paint(p.stroke ?? 'none'),'stroke-width':p.thick??1.3};
+  if (p.dash) style['stroke-dasharray'] = p.dash;
+  if (p.type==='text') drawText(g,p);
+  else if (p.type==='rect') svg(g,'rect',{x,y,width:w,height:h,rx:r??8,...style});
+  else if (p.type==='ellipse') svg(g,'ellipse',{cx:x,cy:y,rx:p.rx,ry:p.ry,...style});
+  else if (p.type==='circle') svg(g,'circle',{cx:x,cy:y,r,...style});
+  else if (p.type==='path') svg(g,'path',{d:p.d,transform:'translate('+x+' '+y+')',...style});
+  else if (p.type==='line') {
+    svg(g,'line',{x1:x,y1:y,x2,y2,...style});
+    if (p.arrow) {
+      const angle = Math.atan2(y2-y,x2-x)*180/Math.PI;
+      svg(g,'path',{d:'M-10 -5L0 0L-10 5',transform:'translate('+x2+' '+y2+') rotate('+angle+')',
+        stroke:style.stroke,'stroke-width':style['stroke-width'],'stroke-linejoin':'round',fill:'none'});
+    }
+  } else if (p.type==='token') {
+    const color = paint(p.color);
+    if (p.transit && t<1 && from && (from.x!==item.x || from.y!==item.y || old?.text!==item.text)) {
+      svg(g,'circle',{cx:x,cy:y,r:9,fill:color,stroke:'var(--paper)','stroke-width':2});
+      return;
+    }
+    svg(g,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:9,fill:paint(p.color+'Soft'),stroke:color,'stroke-width':1.5});
+    svg(g,'rect',{x:x-w/2+6,y:y-h/2+7,width:4,height:h-14,rx:2,fill:color});
+    drawText(g,{...p,x:x+4,size:p.size??17,fill:p.color,weight:650,limit:w-22});
+  } else throw Error('Unknown item type: '+p.type);
+}
+function layout(variant) {
+  let ms = 0;
+  const steps = variant.steps.map((s,i)=>{
+    if (!Number.isSafeInteger(s.ms) || !Number.isSafeInteger(s.tween) || s.tween<0 ||
+        s.ms<=s.tween || (!i && s.tween)) throw Error('Invalid timing at '+s.label);
+    const start = ms;
+    ms += s.ms;
+    const lookup = new Map(s.items.map(item=>[item.id,item]));
+    if (!s.items.length || lookup.size!==s.items.length) throw Error('Empty or duplicate items at '+s.label);
+    for (const item of s.items) {
+      if (!item.id || !Number.isFinite(item.x) || !Number.isFinite(item.y)) throw Error('Invalid geometry at '+s.label);
+      for (const key of dimensions) {
+        if (key in item && !Number.isFinite(item[key])) throw Error('Invalid '+key+' at '+item.id);
+        if (item.start && key in item.start && !Number.isFinite(item.start[key])) throw Error('Invalid start at '+item.id);
+      }
+      if (item.w<0 || item.h<0 || item.r<0) throw Error('Negative dimension at '+item.id);
+    }
+    return {...s,lookup,start,end:ms};
+  });
+  if (!steps.length || !Number.isSafeInteger(ms)) throw Error('Invalid duration');
+  return {steps,ms};
+}
+function frameAt(timeline, time) {
+  const index = timeline.steps.findIndex(s=>time<s.end);
+  const i = index<0 ? timeline.steps.length-1 : index;
+  const step = timeline.steps[i];
+  const u = step.tween ? Math.min(1,(time-step.start)/step.tween) : 1;
+  return {i,step,progress:u*u*(3-2*u)};
+}
+function drawFrame(track, state) {
+  canvas.replaceChildren();
+  const previous = track.steps[state.i-1]?.lookup;
+  if (state.progress===0 && previous) {
+    for (const item of previous.values()) draw(item, null, 1);
+    return;
+  }
+  for (const item of state.step.items) draw(item, previous?.get(item.id), state.progress);
+  if (state.progress<1 && previous) {
+    for (const item of previous.values()) {
+      const target = state.step.lookup.get(item.mergeInto);
+      if (target) draw({...item,x:target.x,y:target.y,transit:true},item,state.progress);
+    }
+  }
+}
+// Read actual SVG layout in viewBox coordinates, including the selected system fonts.
+function inspectGeometry(report, view=canvas) {
+  const {width,height}=view.viewBox.baseVal;
+  const labels = [];
+  for (const g of view.children) {
+    if (Number(g.getAttribute('opacity'))<=0) continue;
+    const id = g.dataset.key;
+    // Zero-area SVG rectangles have no ink and report a spurious box at the origin.
+    const first = g.firstChild;
+    if (first.localName==='rect' && (!first.width.baseVal.value || !first.height.baseVal.value) && !g.querySelector('text')) continue;
+    const box = g.getBBox();
+    const stroke = g.firstChild.getAttribute('stroke');
+    const pad = stroke && stroke!=='none' ? Number(g.firstChild.getAttribute('stroke-width'))/2 : 0;
+    if (box.x-pad < -.1 || box.y-pad < -.1 || box.x+box.width+pad>width+.1 || box.y+box.height+pad>height+.1) report('bounds',id);
+    for (const label of g.querySelectorAll('text')) {
+      const b = label.getBBox();
+      if (b.width>Number(label.dataset.limit)+.1) report('label-width',id);
+      for (const prev of labels) {
+        if (Math.min(prev.right,b.x+b.width)>Math.max(prev.left,b.x)+.1 &&
+            Math.min(prev.bottom,b.y+b.height)>Math.max(prev.top,b.y)+.1) report('text-overlap',prev.id+' / '+id);
+      }
+      labels.push({id,left:b.x,top:b.y,right:b.x+b.width,bottom:b.y+b.height});
+    }
+  }
+}
+function verify() {
+  const issues = [], seen = new Set();
+  let samples = 0;
+  for (const variant of film.variants) {
+    const track = layout(variant);
+    track.steps.forEach((step,i)=>{
+      const points = new Set([step.start,step.start+step.tween,step.end-1]);
+      if (i===track.steps.length-1) points.add(track.ms);
+      for (let j=1;step.tween && j<10;j++) points.add(step.start+step.tween*j/10);
+      for (const ms of points) {
+        const state = frameAt(track,ms);
+        const report = (type,item)=>{
+          const key = JSON.stringify([variant.name,i,type,item]);
+          if (!seen.has(key)) issues.push({variant:variant.name,step:i+1,ms,type,item});
+          seen.add(key);
+        };
+        if (state.i!==i || !Number.isFinite(state.progress) ||
+            ms>=step.start+step.tween && state.progress!==1) report('timing',step.label);
+        drawFrame(track,state);
+        inspectGeometry(report);
+        samples++;
+      }
+    });
+  }
+  if (!samples) throw Error('Empty animation');
+  return {samples,issues};
+}
+function button(parent, text, click) {
+  const el = document.createElement('button');
+  el.textContent = text;
+  el.onclick = click;
+  parent.append(el);
+  return el;
+}
+const stamp = ms => (ms/1000).toFixed(1)+'s';
+let track, time = 0, index = -1, progress = -1, playing = false, request, last;
+function seek(ms) {
+  time = Math.max(0, Math.min(track.ms,ms));
+  const state = frameAt(track,time);
+  if (index!==state.i || progress!==state.progress) {
+    drawFrame(track,state);
+    $('tip').hidden = true;
+    progress = state.progress;
+  }
+  if (index!==state.i) {
+    index = state.i;
+    $('label').textContent = state.step.label;
+    $('note').textContent = state.step.note;
+    $('counter').textContent = String(index+1).padStart(2,'0');
+    $('back').disabled = index===0;
+    $('next').disabled = index===track.steps.length-1;
+    canvas.setAttribute('aria-label',state.step.label+'。'+state.step.note);
+    [...$('steps').children].forEach((el,i)=>el.setAttribute('aria-current',i===index));
+    const active = $('steps').children[index];
+    if ($('steps').scrollHeight>$('steps').clientHeight) {
+      $('steps').scrollTop += active.getBoundingClientRect().top-$('steps').getBoundingClientRect().top-
+        ($('steps').clientHeight-active.offsetHeight)/2;
+    }
+    if ($('steps').scrollWidth>$('steps').clientWidth) {
+      $('steps').scrollLeft += active.getBoundingClientRect().left-$('steps').getBoundingClientRect().left-
+        ($('steps').clientWidth-active.offsetWidth)/2;
+    }
+  }
+  $('position').value = time;
+  $('position').style.setProperty('--p',time/track.ms*100+'%');
+  $('clock').textContent = stamp(time)+' / '+stamp(track.ms);
+}
+function tick(now) {
+  if (!playing) return;
+  const next = time + Math.max(0,now-last)*Number($('speed').value);
+  last = now;
+  const loop = $('loop').getAttribute('aria-pressed')==='true';
+  seek(loop ? next%track.ms : next);
+  if (time>=track.ms) pause();
+  else request = requestAnimationFrame(tick);
+}
+function pause() {
+  playing = false;
+  cancelAnimationFrame(request);
+  $('play').replaceChildren();
+  icon('play','play');
+  $('play').title = time>=track.ms ? '重播' : '播放';
+  $('play').setAttribute('aria-label',$('play').title);
+}
+function toggle() {
+  if (playing) return pause();
+  if (time>=track.ms) seek(0);
+  playing = true;
+  last = performance.now();
+  $('play').replaceChildren();
+  icon('play','pause');
+  $('play').title = '暂停';
+  $('play').setAttribute('aria-label','暂停');
+  request = requestAnimationFrame(tick);
+}
+function jump(i) {
+  const step = track.steps[i];
+  if (step) { seek(step.start+step.tween); pause(); }
+}
+function selectVariant(v) {
+  const oldIndex = index;
+  track = layout(film.variants[v]);
+  index = -1;
+  $('position').max = track.ms;
+  $('steps').replaceChildren();
+  track.steps.forEach((s,i)=>button($('steps'),s.label,()=>jump(i)));
+  [...$('variants').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===v));
+  jump(Math.min(track.steps.length-1,Math.max(0,oldIndex)));
+}
+// Parameter sweeps use exact sampled states, never interpolated formula values.
+function initExperiment(lab) {
+  const {samples,terms}=lab;
+  const lastIndex=samples.length-1;
+  if (lastIndex<1 || !Number.isInteger(lab.initial) || lab.initial<0 || lab.initial>lastIndex) throw Error('Invalid samples');
+  document.body.classList.add('lab');
+  const sheet=document.querySelector('.sheet');
+  for (const selector of ['.caption','#steps','#position','.controls']) sheet.querySelector(selector).remove();
+  $('keys').textContent='拖动滑块或用方向键逐格查看';
+  function add(parent,tag,text) {
+    const node=document.createElement(tag);
+    if (text!=null) node.textContent=text;
+    parent.append(node);
+    return node;
+  }
+  const prediction=add(document.querySelector('main'),'p',lab.question);
+  prediction.id='prediction';
+  sheet.before(prediction);
+  const side=add(sheet,'aside');
+  side.id='math';
+  const equation=add(side,'div');
+  equation.id='equation';
+  const termButtons=[], readings=new Map(), sliders=[], views=[];
+  let chosen=null, current=lab.initial, animation=null;
+  function highlight(key) {
+    chosen=key;
+    for (const btn of termButtons) btn.setAttribute('aria-pressed',btn.dataset.term===chosen);
+    for (const {view} of views) for (const g of view.querySelectorAll('[data-term]')) {
+      g.classList.toggle('dim',chosen!==null && chosen!==g.dataset.term);
+    }
+  }
+  function term(parent,key,reading=false) {
+    const [symbol,name,color]=terms[key];
+    const btn=button(parent,reading?name:symbol,()=>highlight(chosen===key?null:key));
+    btn.dataset.term=key;
+    btn.title=name;
+    btn.style.color=paint(color);
+    termButtons.push(btn);
+    if (reading) {
+      btn.className='reading';
+      readings.set(key,add(btn,'output'));
+    }
+  }
+  for (const token of lab.equation) {
+    if (Array.isArray(token)) {
+      const fraction=add(equation,'div');
+      fraction.className='fraction';
+      for (const key of token) term(fraction,key);
+    } else if (Object.hasOwn(terms,token)) term(equation,token);
+    else add(equation,'span',token);
+  }
+  add(side,'small','点击公式或图形，查看它们的对应关系');
+  for (const key of Object.keys(terms)) term(side,key,true);
+  const insight=add(side,'p');
+  insight.id='insight';
+  function control(parent) {
+    const label=add(parent,'label');
+    label.className='grow';
+    const row=add(label,'div');
+    row.className='row';
+    add(row,'b',lab.control).className='grow';
+    const output=add(row,'output');
+    const input=add(label,'input');
+    input.type='range';
+    input.setAttribute('aria-label',lab.control);
+    input.min=0;
+    input.max=lastIndex;
+    input.oninput=()=>select(Number(input.value));
+    sliders.push({input,output});
+  }
+  const scrub=add(sheet,'div');
+  scrub.id='scrub';
+  control(scrub);
+  const demo=button(scrub,'演示变化',()=>{
+    if (animation!==null) return stop();
+    const start=performance.now(),from=current===lastIndex ? 0 : current;
+    function tick(now) {
+      const t=Math.min(1,Math.max(0,(now-start)/4400));
+      show(Math.round(from+(lastIndex-from)*t));
+      if (t<1) animation=requestAnimationFrame(tick);
+      else stop();
+    }
+    demo.textContent='暂停';
+    animation=requestAnimationFrame(tick);
+  });
+  demo.id='demo';
+  button(scrub,'复位',()=>{highlight(null);select(lab.initial)});
+  sheet.append($('source'));
+  function stop() {
+    cancelAnimationFrame(animation);
+    animation=null;
+    demo.textContent='演示变化';
+  }
+  // Map a dragged point to the closest computed sample, even on a curved path.
+  function attach(view,spec,title) {
+    if (!Number.isFinite(spec.height) || spec.height<=0) throw Error('Invalid view height');
+    view.setAttribute('viewBox','0 0 660 '+spec.height);
+    view.setAttribute('aria-label',title);
+    views.push({view,spec,title});
+    let drag, moved;
+    view.onpointerdown=e=>{
+      const g=e.target.closest('[data-drag]');
+      if (!g || e.button!==0) return;
+      stop();
+      moved=false;
+      drag=spec.shapes.find(s=>s.base.id===g.dataset.key);
+      view.setPointerCapture(e.pointerId);
+    };
+    view.onpointermove=e=>{
+      if (!drag || !view.hasPointerCapture(e.pointerId)) return;
+      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(view.getScreenCTM().inverse());
+      let nearest=current, best=Infinity;
+      for (let i=0;i<=lastIndex;i++) {
+        const x=drag.changes.x?.[i] ?? drag.base.x, y=drag.changes.y?.[i] ?? drag.base.y;
+        const distance=(x-p.x)**2+(y-p.y)**2;
+        if (distance<best) {nearest=i;best=distance}
+      }
+      if (current!==nearest) {moved=true;show(nearest)}
+    };
+    view.onpointerup=()=>{
+      if (drag && !moved && drag.base.term) {
+        highlight(chosen===drag.base.term?null:drag.base.term);
+      }
+    };
+    view.onlostpointercapture=()=>{drag=null};
+    view.onclick=e=>{
+      if (e.target.closest('[data-drag]')) return;
+      const key=e.target.closest('[data-term]')?.dataset.term;
+      if (key) highlight(chosen===key?null:key);
+    };
+  }
+  attach(canvas,lab,lab.question);
+  const extra=document.createElement('section');
+  sheet.after(extra);
+  for (const panel of lab.panels) {
+    const d=add(extra,'details');
+    add(d,'summary',panel.title);
+    const proof=add(d,'div');
+    proof.className='proof';
+    attach(svg(proof,'svg',{role:'img'}),panel,panel.title);
+    const explanation=add(proof,'div');
+    add(explanation,'p',panel.explanation);
+    control(explanation);
+  }
+  add(extra,'p',lab.challenge[0]);
+  const answer=add(extra,'details');
+  add(answer,'summary','核对预测');
+  add(answer,'p',lab.challenge[1]);
+  function show(i) {
+    if (!Number.isInteger(i) || i<0 || i>lastIndex) throw Error('Invalid sample');
+    current=i;
+    const state=samples[i];
+    for (const {view,spec} of views) {
+      view.replaceChildren();
+      for (const {base,changes} of spec.shapes) {
+        const item={...base};
+        for (const [key,values] of Object.entries(changes)) item[key]=values[i];
+        if (!Number.isFinite(item.x) || !Number.isFinite(item.y) || item.w<0 || item.h<0 || item.r<0 ||
+            dimensions.some(k=>k in item && !Number.isFinite(item[k]))) throw Error('Invalid geometry at '+item.id);
+        draw(item,null,1,view);
+      }
+    }
+    for (const [key,node] of readings) node.textContent=state.readings[key];
+    for (const {input,output} of sliders) {
+      input.value=i;
+      output.textContent=state.label;
+      input.setAttribute('aria-valuetext',state.label);
+    }
+    insight.textContent=state.note;
+    highlight(chosen);
+  }
+  function select(i) {stop();show(i)}
+  function inspect() {
+    stop();
+    const previous=current, issues=[],closed=[...extra.querySelectorAll('details:not([open])')];
+    try {
+      for (const d of closed) d.open=true;
+      samples.forEach(({label,checks},i)=>{
+        show(i);
+        for (const [item,[a,b,tol]] of Object.entries(checks)) {
+          if (![a,b,tol].every(Number.isFinite) || tol<0 || Math.abs(a-b)>tol*Math.max(1,Math.abs(a),Math.abs(b))) {
+            issues.push({sample:i,label,type:'invariant',item});
+          }
+        }
+        for (const {view,title} of views) inspectGeometry((type,item)=>issues.push({sample:i,label,title,type,item}),view);
+      });
+    } finally {
+      for (const d of closed) d.open=false;
+      show(previous);
+    }
+    return {samples:samples.length,issues};
+  }
+  show(current);
+  window.stem={select,get index(){return current},get playing(){return animation!==null},verify:inspect};
+  if (location.hash==='#verify') publishReport(inspect());
+  else button(document.querySelector('footer'),'检查全部参数',()=>{
+    const result=inspect();
+    $('issues').textContent=result.issues.length ? JSON.stringify(result.issues) : result.samples+' 组参数通过检查';
+  });
+}
+function publishReport(result) {
+  const report=document.createElement('pre');
+  report.id='report';
+  report.textContent=JSON.stringify(result);
+  document.body.replaceChildren(report);
+}
+function init() {
+  document.documentElement.dataset.theme = film.theme;
+  document.title = document.querySelector('h1').textContent = film.title;
+  $('topic').textContent = film.topic;
+  $('source').textContent = film.source;
+  $('badge').textContent = film.badge;
+  $('theme').onclick = ()=>{
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme==='dark'?'light':'dark';
+  };
+  $('refs').onclick = ()=>{
+    $('source').hidden = !$('source').hidden;
+    $('refs').setAttribute('aria-expanded',!$('source').hidden);
+  };
+  $('zoom').onclick = ()=>{
+    const zoom = document.body.classList.toggle('zoomed');
+    $('zoom').textContent = zoom?'适应':'放大';
+    $('zoom').setAttribute('aria-pressed',zoom);
+  };
+  if (film.experiment) return initExperiment(film.experiment);
+  if (film.variants.length>1) film.variants.forEach((v,i)=>button($('variants'),v.name,()=>selectVariant(i)));
+  $('position').oninput = ()=>{seek(Number($('position').value));pause()};
+  $('play').onclick = toggle;
+  $('back').onclick = ()=>jump(index-1);
+  $('next').onclick = ()=>jump(index+1);
+  $('reset').onclick = ()=>jump(0);
+  $('loop').onclick = ()=>$('loop').setAttribute('aria-pressed',$('loop').getAttribute('aria-pressed')!=='true');
+  document.addEventListener('keydown',e=>{
+    if (/INPUT|SELECT/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key==='ArrowRight') jump(index+1);
+    else if (e.key==='ArrowLeft') jump(index-1);
+    else if (e.key==='Home') jump(0);
+    else if (e.key===' ' && e.target.tagName!=='BUTTON') toggle();
+    else return;
+    e.preventDefault();
+  });
+  canvas.onpointermove = e=>{
+    const hint = e.target.closest('[data-hint]')?.dataset.hint;
+    $('tip').hidden = !hint;
+    if (hint) {
+      $('tip').textContent = hint;
+      $('tip').style.left = Math.max(4,Math.min(innerWidth-$('tip').offsetWidth-8,e.clientX+12))+'px';
+      $('tip').style.top = Math.max(4,e.clientY-$('tip').offsetHeight-10)+'px';
+    }
+  };
+  canvas.onpointerleave = ()=>$('tip').hidden = true;
+  selectVariant(0);
+  // Public, deterministic time control for capture and independent tests.
+  window.stem = {seek(ms){if(!Number.isFinite(ms)) throw Error('Invalid time');seek(ms);pause()},
+    get time(){return time}, get duration(){return track.ms}, get playing(){return playing},
+    verify(){try {return verify()} finally {index=-1;seek(time);pause()}}};
+  if (location.hash==='#verify') {
+    publishReport(verify());
+  } else {
+    if (location.hash!=='#paused' && !matchMedia('(prefers-reduced-motion: reduce)').matches) toggle();
+    button(document.querySelector('footer'),'检查布局与时序',()=>{
+      const {issues,samples} = window.stem.verify();
+      $('issues').textContent = issues.length ? issues.map(x=>x.variant+' · '+x.step+' · '+x.ms+'ms · '+x.type+' · '+x.item).join('\n')
+        : samples+' 个采样画面通过检查';
+    });
+  }
+}
+try {init()} catch (error) {$('issues').textContent=error.message; throw error}
+</script>
+</body>
+</html>

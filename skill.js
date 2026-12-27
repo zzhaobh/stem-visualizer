@@ -4,11 +4,11 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const PACKAGE_ROOT = fileURLToPath(new URL('./', import.meta.url)).replace(/\/$/, '');
-const SKILL_FILE = path.join(PACKAGE_ROOT, 'assets', 'stem-gif-creator.md');
+const SKILL_FILE = path.join(PACKAGE_ROOT, 'assets', 'stem-visualizer.md');
 // Same precedence as DSH's standard packaged providers; avoids importing the
 // @deepseek-ai/dsh-skill runtime just to read one constant.
 const BUNDLED_SKILL_RANK = 600;
-const NAME = 'stem-gif-creator';
+const NAME = 'stem-visualizer';
 const DESCRIPTION = [
   'Create source-grounded animated STEM explanations and technical-blog GIFs with the gif_creator tool:',
   'relation-first design, safe DSL/chart/Spark storyboards, rendered GIF plus static overview and decoded metrics.',
@@ -19,7 +19,7 @@ const CANDIDATE = {
   name: NAME,
   description: DESCRIPTION,
   invocation: { modelInvocable: true, userInvocable: true },
-  provider: 'gif-creator',
+  provider: 'stem-visualizer',
   source: 'bundled',
   resourceBase: { kind: 'directory', path: PACKAGE_ROOT },
   rank: BUNDLED_SKILL_RANK,
@@ -27,7 +27,7 @@ const CANDIDATE = {
 };
 
 export const skillProvider = {
-  name: 'gif-creator',
+  name: 'stem-visualizer',
   list: () => Promise.resolve([CANDIDATE]),
   async get(candidate) {
     if (candidate?.name !== NAME) return undefined;

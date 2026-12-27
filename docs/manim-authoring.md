@@ -1,6 +1,6 @@
 # Native motion authoring for STEM GIFs
 
-This is the plugin's own authoring contract, informed by the technical-explainer approach reviewed in `manim-video`. It is not a vendored skill, external service or permission to execute generated Python. The receiving DSH Agent obtains this contract via `gif_creator` action `plan` (`motionPlan`).
+Run `node scripts/stem-visualizer.mjs plan --brief "reader question"` and use the returned `motionPlan` to design the scene. The optional DSH adapter exposes the same guidance via `gif_creator`.
 
 ## Visual thesis
 
@@ -41,7 +41,7 @@ Prefer Text/Mobjects, meaningful shapes, fixed spatial anchors and explicit even
 
 ## Execution boundary
 
-The plugin does **not** evaluate Python sent by the Agent. Only fixed renderer scripts and validated built-in templates execute. Manim runs in a separately approved user-cache environment, not DSH bundled Python. Spark reduceByKey is integrated; the three-stage VLA drawing prototype is experimental and not accepted by Host/schema/tool yet. General hybrid-view synchronization and arbitrary Manim scene execution are not implemented.
+Only fixed renderer scripts and validated templates execute. Manim runs in a separate Python environment. Spark reduceByKey is integrated. The experimental VLA prototype is outside the storyboard schema. General hybrid-view synchronization and arbitrary Manim scene execution are unsupported.
 
 ## VLA proof obligations
 

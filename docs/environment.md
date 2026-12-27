@@ -1,8 +1,21 @@
-# Python environments and native prerequisites
+# Optional GIF environments and native prerequisites
 
-The npm/DSH bundle includes renderer sources, fixed direct Python requirements, diagnosis/setup scripts and AI installation guidance. It does **not** include Python interpreters, wheels, native libraries or fonts. No postinstall hook runs package managers.
+These instructions apply only to fixed GIF renderers. The HTML authoring library uses the Python standard library and HTML storyboards run in Node.js.
 
-Run `node scripts/setup-python.mjs --engine all --dry-run` first. Actual setup is an explicit, user-authorized action. Environments live outside the installed package:
+The standalone skill and optional plugin ship the same renderers, direct Python requirements and setup scripts. Run these commands from the directory containing the scripts. It does **not** include Python interpreters, wheels, native libraries or fonts. No postinstall hook runs package managers.
+
+Choose `charts` for diagrams and charts or `manim` for Spark. Check only the engine you need. For an existing environment, pass `--python /absolute/path/to/python` for charts or `--manim-python /absolute/path/to/python` for Spark to both `doctor` and `render`. The CLI checks these flags first, then `STEM_GIF_PYTHON` / `STEM_GIF_MANIM_PYTHON`, then the cache manifest.
+
+```sh
+node scripts/stem-visualizer.mjs doctor --engine charts
+# If missing, preview the commands and downloads
+node scripts/setup-python.mjs --engine charts --dry-run
+# Once authorized, set up only the selected environment and check it
+node scripts/setup-python.mjs --engine charts
+node scripts/stem-visualizer.mjs doctor --engine charts
+```
+
+Use `all` to check or set up both. The cache retains its original name for compatibility. Environments live outside the installed package:
 
 - macOS: `~/Library/Caches/dsh-stem-gif-creator/`
 - Linux: `${XDG_CACHE_HOME:-~/.cache}/dsh-stem-gif-creator/`
@@ -35,6 +48,6 @@ Diagram font search includes installed Apple, Linux Noto/WenQuanYi and Windows Y
 
 ## Verification
 
-`node scripts/doctor.mjs` returns per-engine import status and exits1 if any engine is missing. A partial charts-only installation can still render diagrams/charts. For native tests, supply the appropriate interpreters via `GIF_CREATOR_TEST_PYTHON` and `GIF_CREATOR_MANIM_PYTHON`. For Python Manim tests set `MANIM_RENDER_TEST=1`. Do not run chart native tests with a Manim-only venv and then claim chart dependencies are broken.
+`node scripts/stem-visualizer.mjs doctor --engine charts|manim|all` checks imports and the renderer's font selection. It exits with status 1 if a selected engine fails. A real render still needs to verify glyph coverage. The plugin helper `node scripts/doctor.mjs` checks both cached environments. A partial charts-only installation can still render diagrams/charts. For native tests, supply the appropriate interpreters via `GIF_CREATOR_TEST_PYTHON` and `GIF_CREATOR_MANIM_PYTHON`. For Python Manim tests set `MANIM_RENDER_TEST=1`. Do not run chart native tests with a Manim-only venv and then claim chart dependencies are broken.
 
 Current native evidence is macOS only. Cross-platform path/plan logic can be unit-tested, but does not certify Linux/Windows toolchain installation or live DSH activation.

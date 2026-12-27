@@ -6,9 +6,9 @@ test('bundled skill is the single entry and documents the tool workflow', async 
   const candidates = await skillProvider.list();
   assert.equal(candidates.length, 1);
   const candidate = candidates[0];
-  assert.equal(candidate.name, 'stem-gif-creator');
+  assert.equal(candidate.name, 'stem-visualizer');
   assert.equal(candidate.source, 'bundled');
-  assert.equal(candidate.provider, 'gif-creator');
+  assert.equal(candidate.provider, 'stem-visualizer');
   assert.deepEqual(candidate.invocation, { modelInvocable: true, userInvocable: true });
   assert.equal(candidate.resourceBase.kind, 'directory');
   assert.ok(candidate.description.includes('gif_creator'));

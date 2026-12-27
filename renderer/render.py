@@ -675,6 +675,17 @@ def render_storyboard(storyboard: dict, output_dir: str | Path, theme: str = "li
 
 def main() -> int:
     try:
+        if sys.argv[1:] == ["--doctor"]:
+            import celluloid, matplotlib, numpy, PIL
+
+            report = {"version": matplotlib.__version__}
+            try:
+                load_font(16)
+                report["font"] = _font_path()
+            except ValueError as error:
+                report["error"] = str(error)
+            print(json.dumps(report))
+            return 0
         payload = sys.stdin.buffer.read(MAX_INPUT_BYTES + 1)
         if len(payload) > MAX_INPUT_BYTES:
             raise ValueError("request envelope exceeds 256 KiB; storyboard limit is 128 KiB")

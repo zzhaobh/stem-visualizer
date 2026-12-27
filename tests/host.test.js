@@ -16,8 +16,8 @@ test('Host binds the tool to the exact receiving agent through the bundled skill
   const ctx={tools:{register(x){tool=x;}},skills:{registerProvider(create){provider=create({signal:new AbortController().signal});}},workingDirectory:{ensure:async()=>'/tmp'},fs:{processPathFromHostPath:x=>x},sandboxPolicy:{resolve:()=>({mode:'read-only',workspaceRoot:'/tmp'})},subprocess:{}};
   ctx.effect=fn=>fn();
   mod.apply(ctx,{},{operations:{run:async(...args)=>{calls.push(args);return []}}});
-  assert.equal(tool.name,'gif_creator'); assert.equal(provider.name,'gif-creator');
-  const candidates=await provider.list(); assert.equal(candidates.length,1); assert.equal(candidates[0].name,'stem-gif-creator');
+  assert.equal(tool.name,'gif_creator'); assert.equal(provider.name,'stem-visualizer');
+  const candidates=await provider.list(); assert.equal(candidates.length,1); assert.equal(candidates[0].name,'stem-visualizer');
   const skill=await provider.get(candidates[0]); assert.match(skill.content,/gif_creator \{action:"plan"/); assert.match(skill.content,/entry is this skill/);
   let getterCalls=0;const inherited=Object.create({get action(){getterCalls++;return 'create';}});
   await assert.rejects(()=>tool.execute(inherited,{agent:{session:{id:'s'}}}),/plain JSON/);assert.equal(getterCalls,0);

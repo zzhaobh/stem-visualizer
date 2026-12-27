@@ -1,4 +1,4 @@
-# STEM GIF Creator
+# STEM Visualizer
 
 Use this skill when the user asks for an animated STEM explanation, a technical-blog GIF, or a paper/system concept shown through motion. This plugin has **no Web UI**: the entry is this skill, backed by the `gif_creator` Host tool. Do not wait for a workbench panel.
 

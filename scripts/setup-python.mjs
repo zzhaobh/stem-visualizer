@@ -1,4 +1,5 @@
 import path from 'node:path';
+import {realpathSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {mkdir,lstat,realpath,readFile,writeFile,rename,open,unlink} from 'node:fs/promises';
@@ -36,4 +37,4 @@ export async function setup(args=process.argv.slice(2)){
  const temporary=path.join(home,`runtime-${process.pid}.tmp`);await writeFile(temporary,JSON.stringify(manifest,null,2),{flag:'wx',mode:0o600});await rename(temporary,path.join(home,'runtime.json'));console.log('Python imports verified. Run doctor and a real render before claiming readiness.');
  } finally {await release();}
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))setup().catch(e=>{console.error(e.message);process.exitCode=1;});
+if(process.argv[1]&&realpathSync(process.argv[1])===fileURLToPath(import.meta.url))setup().catch(e=>{console.error(e.message);process.exitCode=1;});
