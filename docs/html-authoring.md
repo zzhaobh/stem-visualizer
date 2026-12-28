@@ -36,7 +36,9 @@ A script is an ordinary local program with the caller's permissions. Review it b
 
 The SVG viewBox is 1120 × 416, with x increasing to the right and y down. The title, step caption, controls, disclosure badge and expandable source live outside the canvas. Reserve roughly 32 units at the edges. Use an 8-unit grid, 12–20 units between objects, 18–24 for labels and 14–16 for supporting numbers. Keep labels short, put explanations in the note. Preserve orientation, baseline and units across comparisons.
 
-Choose `theme="dark"` or the light default. The text and line roles are `ink`, `muted`, `line`, `track`, `paper` and `bg`. Entity colors are `blue`, `teal`, `amber`, `violet`, `rose` and `cyan`. Append `Soft` for tinted backgrounds. Use labels and position for a second identity cue. Select one consistent color meaning within a diagram. Use `mono=True` for aligned numbers. Follow [the visual vocabulary](visual-vocabulary.md) for semantic roles. The component defaults in this guide apply to HTML.
+Use one theme across a series. The default canvas is warm beige (`paper`, `#f5f3ee`). Use `page` for the surrounding page and `bg` for inset panels. Use `ink`, `muted`, `line` and `track` for type and structure. Entity colors are `blue`, `teal`, `amber`, `violet`, `rose` and `cyan`. Append `Soft` for tinted fills. Keep the same color and label for each quantity in related figures. Use `mono=True` for aligned numbers. Follow [the visual vocabulary](visual-vocabulary.md) for semantic roles.
+
+For a static SVG, `from stemviz import palette` gives you the matching hex colors via `palette()["paper"]`, `palette()["ink"]` and the other roles. For a dark series, set `theme="dark"` on every Python figure, use `--theme dark` for CLI renders and use `palette("dark")` for static artwork. The [shared palette](../stemviz/palette.json) is embedded during generation. Readers can switch themes locally without changing subsequent exports.
 
 ### Component reference
 

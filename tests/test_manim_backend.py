@@ -40,6 +40,12 @@ class SparkContractTests(unittest.TestCase):
         self.assertEqual(sum(durations), 8000)
         self.assertEqual(sum(durations[90:]), 2000)
 
+    def test_spark_palette_preserves_reserved_keys_and_uses_distinct_fallbacks(self):
+        roles = self.backend._spark_roles(["a", "ai", "b", "c", "data", "spark"])
+        self.assertEqual(roles, {"a": "violet", "ai": "amber", "b": "rose", "c": "cyan",
+                                 "data": "teal", "spark": "blue"})
+        self.assertEqual(self.backend._spark_roles(["ai", "z"]), {"ai": "amber", "z": "blue"})
+
     def test_bounded_other_valid_partitions(self):
         self.story["scenes"][0]["technical"]["partitions"] = [["甲", "乙"] * 6, ["甲"] * 12]
         model = self.backend.build_spark_model(self.story)
@@ -138,8 +144,8 @@ class SparkContractTests(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("MANIM_RENDER_TEST") == "1", "explicit native render integration")
 class NativeRenderTests(unittest.TestCase):
     def test_actual_gif_timing_hold_palette_layout_and_glyphs(self):
-        from renderer.manim_backend import render_storyboard
-        from PIL import Image, ImageChops
+        from renderer.manim_backend import THEMES, render_storyboard
+        from PIL import Image, ImageChops, ImageColor
         with tempfile.TemporaryDirectory(prefix="spark-render-test-") as scratch:
             output = Path(scratch).resolve() / "output"
             output.mkdir()
@@ -179,6 +185,10 @@ class NativeRenderTests(unittest.TestCase):
                     gif.seek(index)
                     times.append(gif.info["duration"])
                     frames.append(gif.convert("RGB"))
+                    self.assertEqual(frames[-1].getpixel((0, 0)), ImageColor.getrgb(THEMES["light"]["paper"]))
+                colors = {rgb for _, rgb in frames[-1].getcolors(256)}
+                for role in ("blue", "teal", "amber"):
+                    self.assertIn(ImageColor.getrgb(THEMES["light"][role]), colors)
                 self.assertEqual(sum(times), 8000)
                 self.assertEqual(times[-1], 2000)
                 self.assertIsNotNone(ImageChops.difference(frames[0], frames[30]).getbbox())
@@ -197,19 +207,21 @@ class NativeRenderTests(unittest.TestCase):
             self.assertLessEqual((output / "animation.gif").stat().st_size, 16 * 1024 * 1024)
 
     def test_fractional_and_endpoint_holds_keep_exact_source_frame_count(self):
-        from renderer.manim_backend import render_storyboard
-        from PIL import Image
+        from renderer.manim_backend import THEMES, render_storyboard
+        from PIL import Image, ImageColor
         for hold in (1, 1.234, 1.999):
             with self.subTest(hold=hold), tempfile.TemporaryDirectory(prefix="spark-hold-test-") as scratch:
                 output = Path(scratch).resolve() / "output"
                 output.mkdir()
                 story = fixture()
                 story["scenes"][0]["technical"]["finalHoldSeconds"] = hold
-                metrics = render_storyboard(story, output)
+                metrics = render_storyboard(story, output, theme="dark")
                 self.assertEqual(metrics["sourceFrameCount"], 120)
                 self.assertLessEqual(abs(metrics["finalHoldMs"] - hold * 1000), 5.001)
                 with Image.open(output / "animation.gif") as gif:
                     times = []
+                    with gif.convert("RGB") as frame:
+                        self.assertEqual(frame.getpixel((0, 0)), ImageColor.getrgb(THEMES["dark"]["paper"]))
                     for index in range(gif.n_frames):
                         gif.seek(index)
                         times.append(gif.info["duration"])

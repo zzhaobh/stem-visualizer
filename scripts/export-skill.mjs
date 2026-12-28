@@ -6,7 +6,7 @@ import path from 'node:path';
 const files = [
   'LICENSE', 'runtime.js', 'authoring.js', 'dsl.js', 'schema.js',
   'scripts/stem-visualizer.mjs', 'scripts/stem-gif.mjs', 'scripts/doctor.mjs', 'scripts/setup-python.mjs',
-  'renderer/html.mjs', 'stemviz/__init__.py', 'stemviz/player.html', 'scripts/verify-html.mjs',
+  'renderer/html.mjs', 'stemviz/__init__.py', 'stemviz/player.html', 'stemviz/palette.json', 'scripts/verify-html.mjs',
   'stemviz/mathviz.py', 'examples/grpo_ruler.py', 'examples/moe_balance.py',
   'examples/math_gallery.py', 'examples/waves.py', 'docs/math-intuition.md',
   'examples/grpo.py', 'examples/fsdp.py', 'examples/moe.py', 'docs/html-authoring.md',

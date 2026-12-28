@@ -10,6 +10,8 @@ import path from 'node:path';
 import { renderHtml } from '../renderer/html.mjs';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
+const palettes = JSON.parse(readFileSync(path.join(root,'stemviz/palette.json'),'utf8'));
+const paperRgb = theme => palettes[theme].paper.slice(1).match(/../g).map(part => parseInt(part, 16));
 const tmp = mkdtempSync(path.join(os.tmpdir(),'stem-browser-'));
 const skill = path.join(tmp,'stem-visualizer');
 const examples = ['grpo','fsdp','moe','charts','explanation','spark'];
@@ -45,8 +47,41 @@ async function open(t,name,width=1280,height=720) {
   page.on('request',req=>{if(!req.url().startsWith('file:')) errors.push(req.url())});
   t.after(async()=>{await page.close();assert.deepEqual(errors,[])});
   await page.goto(pathToFileURL(file(name)).href);
+  await checkTheme(page, 'light');
   return page;
 }
+
+async function checkTheme(page, theme) {
+  const actual = await page.evaluate(keys => {
+    const root = getComputedStyle(document.documentElement);
+    const colors = Object.fromEntries(keys.map(k => [k, root.getPropertyValue('--'+k).trim()]));
+    const paper = getComputedStyle(document.querySelector('.viewport')).backgroundColor;
+    return {colors, paper};
+  }, Object.keys(palettes[theme]));
+  assert.deepEqual(actual.colors, palettes[theme]);
+  assert.equal(actual.paper, 'rgb(' + paperRgb(theme).join(', ') + ')');
+}
+
+test('README cover and GIF previews use the same warm paper as the player', async t => {
+  assert.equal(palettes.light.paper, '#f5f3ee');
+  const page = await browser.newPage({offline:true});
+  t.after(()=>page.close());
+  const assets = ['stem-showcase.svg', 'attention.gif', 'moe.gif', 'waves.gif'];
+  for (const asset of assets) {
+    const data = readFileSync(path.join(root, 'docs/assets', asset)).toString('base64');
+    const mime = asset.endsWith('.svg') ? 'svg+xml' : 'gif';
+    const color = await page.evaluate(async url => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.drawImage(image, -20, -20);
+      return Array.from(ctx.getImageData(0, 0, 1, 1).data);
+    }, 'data:image/' + mime + ';base64,' + data);
+    assert.deepEqual(color, [...paperRgb('light'), 255], asset);
+  }
+});
+
 for (const name of examples) test(name+' works offline from the standalone export and all variants pass geometry checks',async t=>{
   const page=await open(t,name);
   const result=await page.evaluate(()=>window.stem.verify());
@@ -56,6 +91,7 @@ for (const name of examples) test(name+' works offline from the standalone expor
   assert.ok(play.y+play.height<=720,'Controls below fold');
   await page.click('#theme');
   assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  await checkTheme(page,'dark');
   await page.click('#refs');
   assert.ok(await page.locator('#source').isVisible());
   await page.click('#refs');

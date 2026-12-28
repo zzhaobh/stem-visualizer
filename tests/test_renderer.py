@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageColor
 
 import renderer.render as renderer
 from renderer.render import load_font, render_storyboard, validate_storyboard, wrap_text
@@ -320,7 +320,7 @@ class RealMediaTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
-            metrics = render_storyboard(value, output, "light")
+            metrics = render_storyboard(value, output)
             self.assertEqual(metrics["width"], 1280)
             self.assertEqual(metrics["height"], 720)
             self.assertEqual(metrics["durationMs"], 22000)
@@ -337,6 +337,8 @@ class RealMediaTests(unittest.TestCase):
                 self.assertGreaterEqual(gif.n_frames, 12)
                 for frame in range(gif.n_frames):
                     gif.seek(frame)
+                    with gif.convert("RGB") as rgb:
+                        self.assertEqual(rgb.getpixel((0, 0)), ImageColor.getrgb(renderer.THEMES["light"]["paper"]))
                     durations.append(gif.info["duration"])
                 self.assertEqual(sum(durations), 22000)
                 self.assertGreaterEqual(durations[-1], 2000)
@@ -420,6 +422,8 @@ class RealMediaTests(unittest.TestCase):
             metrics = json.loads(result.stdout)
             self.assertEqual(metrics["durationMs"], 4000)
             self.assertEqual(metrics["width"], 1280)
+            with Image.open(Path(directory) / "animation.gif") as gif, gif.convert("RGB") as frame:
+                self.assertEqual(frame.getpixel((0, 0)), ImageColor.getrgb(renderer.THEMES["dark"]["paper"]))
 
     def test_cli_rejects_invalid_json_unknown_fields_and_oversized_input(self):
         cases = [
@@ -473,6 +477,11 @@ class ChartTests(unittest.TestCase):
                             image.load()
                             durations.append(image.info["duration"])
                         self.assertEqual(durations, [100, 100, 100, 100, 5600])
+                        with image.convert("RGB") as frame:
+                            self.assertEqual(frame.getpixel((0, 0)), ImageColor.getrgb(renderer.THEMES["light"]["paper"]))
+                            colors = {rgb for _, rgb in frame.getcolors(256)}
+                            for role in ("blue", "teal"):
+                                self.assertIn(ImageColor.getrgb(renderer.THEMES["light"][role]), colors)
                     with Image.open(path / "scene-1.png") as image:
                         final_images.append(image.copy())
                     self.assertEqual(local_color_table_flags((path / "animation.gif").read_bytes()), [False] * 5)

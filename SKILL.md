@@ -7,6 +7,10 @@ description: Create and verify interactive STEM animations, mathematical intuiti
 
 Deliver a **standalone interactive HTML file** by default, alongside its editable Python script or storyboard. Use GIF when the user requests it or the target requires it. Resolve `skill` to the absolute folder containing this file. Write drafts and outputs in the user's project.
 
+## Keep a series consistent
+
+Use the same theme for every illustration, formula, preview and animation in a document. Default to **warm beige paper** (`#f5f3ee`), dark blue-gray type and the shared indigo, teal and burnt orange accents. Use dark mode only when requested for the series. Keep each quantity's color, line style and label stable between figures. Use the player's named roles or [the shared palette](stemviz/palette.json) for custom SVGs. Compare the rendered figures side by side, including the first and last frames.
+
 ## Choose a route
 
 Start from the reader's question and the source. Define the entities that persist, which values change and what the reader should be able to check. Preserve units, shapes, qualifiers and negations. Mark synthetic data and state assumptions.

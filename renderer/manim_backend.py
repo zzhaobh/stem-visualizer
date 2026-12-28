@@ -20,10 +20,7 @@ MAX_OUTPUT_BYTES = 16 * 1024 * 1024
 TEMPLATE = "spark_reduce_by_key"
 SOURCE_MARKER = "合成示意 · 非真实集群运行"
 SOURCE_REFERENCE = "https://spark.apache.org/docs/latest/rdd-programming-guide.html"
-THEMES = {
-    "light": {"bg": "#f5f3ee", "card": "#ffffff", "ink": "#182b36", "muted": "#566976", "line": "#c5cfd2", "blue": "#3778bf", "teal": "#168c83", "orange": "#c8792a"},
-    "dark": {"bg": "#11232b", "card": "#1c343e", "ink": "#edf4f2", "muted": "#b4c8cb", "line": "#49636e", "blue": "#77b8ff", "teal": "#65d2bc", "orange": "#f0b773"},
-}
+THEMES = json.loads((Path(__file__).resolve().parents[1] / "stemviz" / "palette.json").read_text(encoding="utf-8"))
 
 @dataclass(frozen=True)
 class Packet:
@@ -174,6 +171,14 @@ def _manim_font() -> str:
     return font
 
 
+def _spark_roles(keys: list[str]) -> dict[str, str]:
+    """Use the same six roles and key order as the offline HTML storyboard."""
+    fixed = {"spark": "blue", "data": "teal", "ai": "amber"}
+    reserved = {fixed[key] for key in keys if key in fixed}
+    available = (role for role in ("blue", "teal", "amber", "violet", "rose", "cyan") if role not in reserved)
+    return {key: fixed[key] if key in fixed else next(available) for key in keys}
+
+
 def _draw_manim(story: dict, model: SparkModel, mp4: Path, theme_name: str) -> str:
     # Imports stay local so validation and conservation tests need no native stack.
     from manim import (AnimationGroup, DOWN, UP, FadeIn, FadeOut, Line,
@@ -191,12 +196,12 @@ def _draw_manim(story: dict, model: SparkModel, mp4: Path, theme_name: str) -> s
     boundaries = [round(active_frames * weight / 6) for weight in (0, 1, 2, 5, 6)]
     stage_times = [(b - a) / FPS for a, b in zip(boundaries, boundaries[1:])]
     keys = sorted(model.totals)
-    colors = {key: palette[{"spark": "blue", "data": "teal", "ai": "orange"}.get(key, ("blue", "teal", "orange")[i % 3])]
-              for i, key in enumerate(keys)}
+    roles = _spark_roles(keys)
+    colors = {key: palette[role] for key, role in roles.items()}
 
     class SparkScene(Scene):
         def construct(self):
-            self.camera.background_color = palette["bg"]
+            self.camera.background_color = palette["paper"]
             self.camera.background_opacity = 1
 
             def text(label, size=20, color=None, max_width=12.2):
@@ -209,10 +214,10 @@ def _draw_manim(story: dict, model: SparkModel, mp4: Path, theme_name: str) -> s
                 # A record is a physical labeled block, never a naked flying string.
                 body = RoundedRectangle(width=width, height=height, corner_radius=0.07,
                                         stroke_color=colors[key], stroke_width=2,
-                                        fill_color=palette['card'], fill_opacity=1)
+                                        fill_color=palette[roles[key] + "Soft"], fill_opacity=1)
                 stripe = Line([-width/2+0.07, -height/2+0.06, 0],
                               [-width/2+0.07, height/2-0.06, 0], color=colors[key], stroke_width=4)
-                label = text(f'{key} · {value}', size, palette['ink'], width-0.22)
+                label = text(f'{key} · {value}', size, colors[key], width-0.22)
                 return VGroup(body, stripe, label)
 
             title = text(scene_spec["title"], 34).move_to([0, 3.48, 0])
@@ -228,16 +233,16 @@ def _draw_manim(story: dict, model: SparkModel, mp4: Path, theme_name: str) -> s
             for i, y in enumerate(left_ys):
                 box = RoundedRectangle(width=3.6, height=panel_height - 0.12,
                                        corner_radius=0.10, stroke_width=1,
-                                       stroke_color=palette["line"], fill_color=palette["card"], fill_opacity=1)
+                                       stroke_color=palette["line"], fill_color=palette["bg"], fill_opacity=1)
                 box.move_to([left_x, y, 0])
                 self.add(box, text(f"输入 P{i}", 16, palette["muted"]).move_to([left_x, y + panel_height / 2 - 0.25, 0]))
             for i, y in enumerate(target_ys):
                 box = RoundedRectangle(width=3.6, height=1.95, corner_radius=0.10,
                                        stroke_width=1, stroke_color=palette["line"],
-                                       fill_color=palette["card"], fill_opacity=1).move_to([right_x, y, 0])
+                                       fill_color=palette["bg"], fill_opacity=1).move_to([right_x, y, 0])
                 self.add(box, text(f"目标分区 P{i}", 16, palette["muted"]).move_to([right_x, y + 0.7, 0]))
             boundary = Line([0, -2.72, 0], [0, 1.85, 0], color=palette["line"], stroke_width=2)
-            self.add(boundary, text("shuffle", 19, palette["muted"]).move_to([0, 2.05, 0]))
+            self.add(boundary, text("shuffle", 19, palette["blue"]).move_to([0, 2.05, 0]))
             caption = text("map：每条记录 → (key, 1)", 21).move_to([0, 2.48, 0])
             self.add(caption)
             # Never squeeze labels below the font floor. Schema-valid data may
@@ -293,7 +298,7 @@ def _draw_manim(story: dict, model: SparkModel, mp4: Path, theme_name: str) -> s
                     raise ValueError('layout overflow: split more than two same-key arrivals into a separate story')
                 y2 = key_anchors[packet.key]
                 route = Line(local_anchors[(packet.source, packet.key)], [right_x + offset, y2, 0],
-                             color=palette['line'], stroke_width=1, stroke_opacity=0.18)
+                             color=palette['line'], stroke_width=1, stroke_opacity=0.8)
                 routes.add(route)
                 label = record(packet.key, packet.count, width=1.40, size=16)
                 label.move_to(route.get_start())
@@ -340,8 +345,8 @@ def _draw_manim(story: dict, model: SparkModel, mp4: Path, theme_name: str) -> s
     return font
 
 
-def _extract_gif(mp4: Path, output: Path, duration: int, hold_ms: int) -> tuple[int, int]:
-    from PIL import GifImagePlugin, Image
+def _extract_gif(mp4: Path, output: Path, duration: int, hold_ms: int, theme: str = "light") -> tuple[int, int]:
+    from PIL import GifImagePlugin, Image, ImageColor
     import av
     durations = frame_durations(duration)
     frames, gif_frames = [], []
@@ -362,12 +367,13 @@ def _extract_gif(mp4: Path, output: Path, duration: int, hold_ms: int) -> tuple[
         for i, frame in enumerate(frames):
             with frame.resize((320, 180)) as thumb:
                 samples.paste(thumb, ((i % 5) * 320, (i // 5) * 180))
-        palette = samples.quantize(colors=240, method=Image.Quantize.MEDIANCUT)
         # Reserve semantic theme colors exactly: thumbnail-derived palettes can
         # otherwise wash dark titles and small colored labels into low gray.
-        reserved = list(dict.fromkeys(color for theme in THEMES.values() for color in theme.values()))
-        rgb = [component for color in reserved for component in (int(color[1:3], 16), int(color[3:5], 16), int(color[5:7], 16))]
-        rgb += palette.getpalette()[:(256 - len(reserved)) * 3]
+        reserved = list(dict.fromkeys(THEMES[theme].values()))
+        remaining = 256 - len(reserved)
+        palette = samples.quantize(colors=remaining, method=Image.Quantize.MEDIANCUT)
+        rgb = [component for color in reserved for component in ImageColor.getrgb(color)]
+        rgb += palette.getpalette()[:remaining * 3]
         palette.putpalette(rgb)
         for frame in frames:
             gif_frames.append(frame.quantize(palette=palette, dither=Image.Dither.NONE))
@@ -381,8 +387,13 @@ def _extract_gif(mp4: Path, output: Path, duration: int, hold_ms: int) -> tuple[
                                - round(i * active_ms / hold_start / 10) * 10
                                for i in range(hold_start)] + [hold_ms]
         coalesced_frames = gif_frames[:hold_start] + [gif_frames[-1]]
+        # The video codec and Pillow can round colors. Restore the exact
+        # canvas RGB at the global index chosen for the clear corner.
+        paper = coalesced_frames[0].getpixel((0, 0))
+        rgb[paper*3:paper*3+3] = ImageColor.getrgb(THEMES[theme]["paper"])
+        coalesced_frames[0].putpalette(rgb)
         with output.open("wb") as stream:
-            header, _ = GifImagePlugin.getheader(coalesced_frames[0], info={"loop": 0, "background": 0})
+            header, _ = GifImagePlugin.getheader(coalesced_frames[0], info={"loop": 0, "background": paper})
             for block in header:
                 stream.write(block)
             for frame, milliseconds in zip(coalesced_frames, coalesced_durations):
@@ -432,7 +443,7 @@ def render_storyboard(storyboard: Any, output_dir: str | Path, theme: str = "lig
     try:
         mp4 = private / "render.mov"
         font = _draw_manim(storyboard, model, mp4, theme)
-        source_frames, frame_count = _extract_gif(mp4, output / "animation.gif", duration, hold)
+        source_frames, frame_count = _extract_gif(mp4, output / "animation.gif", duration, hold, theme)
         _make_overview(output / "animation.gif", output / "overview.png")
         # Final completed scene, matching the ordinary renderer's scene poster.
         _make_overview(output / "animation.gif", output / "scene-1.png")

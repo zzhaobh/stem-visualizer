@@ -2,120 +2,120 @@
 <title id="title">Geometry, waves and parallel computation</title>
 <desc id="description">A unit vector projects onto two axes. Doubling frequency halves wavelength at constant wave speed. Four shards are gathered on each of four ranks.</desc>
 <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-<rect x="0" y="0" width="1200" height="390" rx="18" fill="#0e2035" stroke="none" stroke-width="1.5"/>
-<path d="M400 36 L400 354" stroke="#324960" stroke-width="1.5" fill="none"/>
-<path d="M800 36 L800 354" stroke="#324960" stroke-width="1.5" fill="none"/>
-<text x="38" y="37" dy=".35em" fill="#66e6ce" font-size="15" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" letter-spacing="1.4">01   GEOMETRY</text>
-<text x="38" y="74" dy=".35em" fill="#f2f7ff" font-size="27" font-weight="680" text-anchor="start">Vector projection</text>
-<text x="38" y="350" dy=".35em" fill="#b7cde4" font-size="17" font-weight="480" text-anchor="start">Unit vector u, horizontal length cos θ</text>
-<text x="438" y="37" dy=".35em" fill="#66e6ce" font-size="15" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" letter-spacing="1.4">02   PHYSICS</text>
-<text x="438" y="74" dy=".35em" fill="#f2f7ff" font-size="27" font-weight="680" text-anchor="start">Waves at fixed speed</text>
-<text x="438" y="350" dy=".35em" fill="#b7cde4" font-size="17" font-weight="480" text-anchor="start">Twice the frequency, half the spacing</text>
-<text x="838" y="37" dy=".35em" fill="#66e6ce" font-size="15" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" letter-spacing="1.4">03   ENGINEERING</text>
-<text x="838" y="74" dy=".35em" fill="#f2f7ff" font-size="27" font-weight="680" text-anchor="start">All-gather</text>
-<text x="838" y="350" dy=".35em" fill="#b7cde4" font-size="17" font-weight="480" text-anchor="start">Every rank receives the full vector</text>
-<path d="M76 307 L264 307" stroke="#324960" stroke-width="1" fill="none"/>
-<path d="M76 307 L76 119" stroke="#324960" stroke-width="1" fill="none"/>
-<path d="M76 260 L264 260" stroke="#324960" stroke-width="1" fill="none"/>
-<path d="M123 307 L123 119" stroke="#324960" stroke-width="1" fill="none"/>
-<path d="M76 166 L264 166" stroke="#324960" stroke-width="1" fill="none"/>
-<path d="M217 307 L217 119" stroke="#324960" stroke-width="1" fill="none"/>
-<path d="M76 119 L264 119" stroke="#324960" stroke-width="1" fill="none"/>
-<path d="M264 307 L264 119" stroke="#324960" stroke-width="1" fill="none"/>
-<circle cx="170" cy="213" r="94" fill="none" stroke="#5e7e9d" stroke-width="1.6"/>
-<path d="M44 213 L316 213" stroke="#b7cde4" stroke-width="1.6" fill="none"/>
-<path d="M319 213 L310 218 L310 208 Z" stroke="none" stroke-width="0" fill="#b7cde4"/>
-<path d="M170 311 L170 108" stroke="#b7cde4" stroke-width="1.6" fill="none"/>
-<path d="M170 105 L175 114 L165 114 Z" stroke="none" stroke-width="0" fill="#b7cde4"/>
-<path d="M170 213L229.89 213L229.89 140.55Z" stroke="none" stroke-width="0" fill="#214556"/>
-<path d="M208 213 A38 38 0 0 0 194.21 183.71" stroke="#ffb974" stroke-width="2" fill="none"/>
-<path d="M229.89 213 L229.89 140.55" stroke="#ffb974" stroke-width="2.4" fill="none" stroke-dasharray="5 5"/>
-<path d="M170 213 L229.89 213" stroke="#66e6ce" stroke-width="5" fill="none"/>
-<path d="M170 213 L229.89 140.55" stroke="#f2f7ff" stroke-width="3" fill="none"/>
-<path d="M218.89 213v-11h11" stroke="#66e6ce" stroke-width="1.5" fill="none"/>
-<circle cx="229.89" cy="140.55" r="6" fill="#66e6ce" stroke="#0e2035" stroke-width="2"/>
-<circle cx="170" cy="213" r="4" fill="#f2f7ff" stroke="none" stroke-width="2"/>
-<text x="215" y="191" dy=".35em" fill="#ffb974" font-size="20" font-weight="600" text-anchor="middle" font-family="Georgia, Times New Roman, serif">θ</text>
-<text x="201" y="235" dy=".35em" fill="#66e6ce" font-size="18" font-weight="500" text-anchor="middle" font-family="Georgia, Times New Roman, serif">cos θ</text>
-<text x="245" y="132" dy=".35em" fill="#f2f7ff" font-size="22" font-weight="650" text-anchor="start" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
-<text x="327" y="213" dy=".35em" fill="#b7cde4" font-size="18" font-weight="500" text-anchor="start" font-family="Georgia, Times New Roman, serif">x</text>
-<text x="442" y="165" dy=".35em" fill="#66e6ce" font-size="21" font-weight="600" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">f</text>
-<path d="M478 165 L764 165" stroke="#56718a" stroke-width="1.5" fill="none"/>
-<path d="M478 165 L479.59 162.84 L481.18 160.69 L482.77 158.55 L484.36 156.46 L485.94 154.4 L487.53 152.39 L489.12 150.45 L490.71 148.57 L492.3 146.78 L493.89 145.07 L495.48 143.47 L497.07 141.96 L498.66 140.57 L500.24 139.3 L501.83 138.15 L503.42 137.14 L505.01 136.26 L506.6 135.52 L508.19 134.92 L509.78 134.47 L511.37 134.17 L512.96 134.02 L514.54 134.02 L516.13 134.17 L517.72 134.47 L519.31 134.92 L520.9 135.52 L522.49 136.26 L524.08 137.14 L525.67 138.15 L527.26 139.3 L528.84 140.57 L530.43 141.96 L532.02 143.47 L533.61 145.07 L535.2 146.78 L536.79 148.57 L538.38 150.45 L539.97 152.39 L541.56 154.4 L543.14 156.46 L544.73 158.55 L546.32 160.69 L547.91 162.84 L549.5 165 L551.09 167.16 L552.68 169.31 L554.27 171.45 L555.86 173.54 L557.44 175.6 L559.03 177.61 L560.62 179.55 L562.21 181.43 L563.8 183.22 L565.39 184.93 L566.98 186.53 L568.57 188.04 L570.16 189.43 L571.74 190.7 L573.33 191.85 L574.92 192.86 L576.51 193.74 L578.1 194.48 L579.69 195.08 L581.28 195.53 L582.87 195.83 L584.46 195.98 L586.04 195.98 L587.63 195.83 L589.22 195.53 L590.81 195.08 L592.4 194.48 L593.99 193.74 L595.58 192.86 L597.17 191.85 L598.76 190.7 L600.34 189.43 L601.93 188.04 L603.52 186.53 L605.11 184.93 L606.7 183.22 L608.29 181.43 L609.88 179.55 L611.47 177.61 L613.06 175.6 L614.64 173.54 L616.23 171.45 L617.82 169.31 L619.41 167.16 L621 165 L622.59 162.84 L624.18 160.69 L625.77 158.55 L627.36 156.46 L628.94 154.4 L630.53 152.39 L632.12 150.45 L633.71 148.57 L635.3 146.78 L636.89 145.07 L638.48 143.47 L640.07 141.96 L641.66 140.57 L643.24 139.3 L644.83 138.15 L646.42 137.14 L648.01 136.26 L649.6 135.52 L651.19 134.92 L652.78 134.47 L654.37 134.17 L655.96 134.02 L657.54 134.02 L659.13 134.17 L660.72 134.47 L662.31 134.92 L663.9 135.52 L665.49 136.26 L667.08 137.14 L668.67 138.15 L670.26 139.3 L671.84 140.57 L673.43 141.96 L675.02 143.47 L676.61 145.07 L678.2 146.78 L679.79 148.57 L681.38 150.45 L682.97 152.39 L684.56 154.4 L686.14 156.46 L687.73 158.55 L689.32 160.69 L690.91 162.84 L692.5 165 L694.09 167.16 L695.68 169.31 L697.27 171.45 L698.86 173.54 L700.44 175.6 L702.03 177.61 L703.62 179.55 L705.21 181.43 L706.8 183.22 L708.39 184.93 L709.98 186.53 L711.57 188.04 L713.16 189.43 L714.74 190.7 L716.33 191.85 L717.92 192.86 L719.51 193.74 L721.1 194.48 L722.69 195.08 L724.28 195.53 L725.87 195.83 L727.46 195.98 L729.04 195.98 L730.63 195.83 L732.22 195.53 L733.81 195.08 L735.4 194.48 L736.99 193.74 L738.58 192.86 L740.17 191.85 L741.76 190.7 L743.34 189.43 L744.93 188.04 L746.52 186.53 L748.11 184.93 L749.7 183.22 L751.29 181.43 L752.88 179.55 L754.47 177.61 L756.06 175.6 L757.64 173.54 L759.23 171.45 L760.82 169.31 L762.41 167.16 L764 165" stroke="#66e6ce" stroke-width="3.4" fill="none"/>
-<path d="M513.75 112v12m0 -6H656.75m0 -6v12" stroke="#66e6ce" stroke-width="2" fill="none"/>
-<circle cx="513.75" cy="134" r="4.5" fill="#66e6ce" stroke="none" stroke-width="2"/>
-<circle cx="656.75" cy="134" r="4.5" fill="#66e6ce" stroke="none" stroke-width="2"/>
-<text x="671.75" y="118" dy=".35em" fill="#66e6ce" font-size="20" font-weight="500" text-anchor="start" font-family="Georgia, Times New Roman, serif">λ</text>
-<text x="442" y="276" dy=".35em" fill="#80b7ff" font-size="21" font-weight="600" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">2f</text>
-<path d="M478 276 L764 276" stroke="#56718a" stroke-width="1.5" fill="none"/>
-<path d="M478 276 L479.59 271.69 L481.18 267.46 L482.77 263.39 L484.36 259.57 L485.94 256.07 L487.53 252.96 L489.12 250.3 L490.71 248.14 L492.3 246.52 L493.89 245.47 L495.48 245.02 L497.07 245.17 L498.66 245.92 L500.24 247.26 L501.83 249.15 L503.42 251.57 L505.01 254.47 L506.6 257.78 L508.19 261.45 L509.78 265.4 L511.37 269.55 L512.96 273.84 L514.54 278.16 L516.13 282.45 L517.72 286.6 L519.31 290.55 L520.9 294.22 L522.49 297.53 L524.08 300.43 L525.67 302.85 L527.26 304.74 L528.84 306.08 L530.43 306.83 L532.02 306.98 L533.61 306.53 L535.2 305.48 L536.79 303.86 L538.38 301.7 L539.97 299.04 L541.56 295.93 L543.14 292.43 L544.73 288.61 L546.32 284.54 L547.91 280.31 L549.5 276 L551.09 271.69 L552.68 267.46 L554.27 263.39 L555.86 259.57 L557.44 256.07 L559.03 252.96 L560.62 250.3 L562.21 248.14 L563.8 246.52 L565.39 245.47 L566.98 245.02 L568.57 245.17 L570.16 245.92 L571.74 247.26 L573.33 249.15 L574.92 251.57 L576.51 254.47 L578.1 257.78 L579.69 261.45 L581.28 265.4 L582.87 269.55 L584.46 273.84 L586.04 278.16 L587.63 282.45 L589.22 286.6 L590.81 290.55 L592.4 294.22 L593.99 297.53 L595.58 300.43 L597.17 302.85 L598.76 304.74 L600.34 306.08 L601.93 306.83 L603.52 306.98 L605.11 306.53 L606.7 305.48 L608.29 303.86 L609.88 301.7 L611.47 299.04 L613.06 295.93 L614.64 292.43 L616.23 288.61 L617.82 284.54 L619.41 280.31 L621 276 L622.59 271.69 L624.18 267.46 L625.77 263.39 L627.36 259.57 L628.94 256.07 L630.53 252.96 L632.12 250.3 L633.71 248.14 L635.3 246.52 L636.89 245.47 L638.48 245.02 L640.07 245.17 L641.66 245.92 L643.24 247.26 L644.83 249.15 L646.42 251.57 L648.01 254.47 L649.6 257.78 L651.19 261.45 L652.78 265.4 L654.37 269.55 L655.96 273.84 L657.54 278.16 L659.13 282.45 L660.72 286.6 L662.31 290.55 L663.9 294.22 L665.49 297.53 L667.08 300.43 L668.67 302.85 L670.26 304.74 L671.84 306.08 L673.43 306.83 L675.02 306.98 L676.61 306.53 L678.2 305.48 L679.79 303.86 L681.38 301.7 L682.97 299.04 L684.56 295.93 L686.14 292.43 L687.73 288.61 L689.32 284.54 L690.91 280.31 L692.5 276 L694.09 271.69 L695.68 267.46 L697.27 263.39 L698.86 259.57 L700.44 256.07 L702.03 252.96 L703.62 250.3 L705.21 248.14 L706.8 246.52 L708.39 245.47 L709.98 245.02 L711.57 245.17 L713.16 245.92 L714.74 247.26 L716.33 249.15 L717.92 251.57 L719.51 254.47 L721.1 257.78 L722.69 261.45 L724.28 265.4 L725.87 269.55 L727.46 273.84 L729.04 278.16 L730.63 282.45 L732.22 286.6 L733.81 290.55 L735.4 294.22 L736.99 297.53 L738.58 300.43 L740.17 302.85 L741.76 304.74 L743.34 306.08 L744.93 306.83 L746.52 306.98 L748.11 306.53 L749.7 305.48 L751.29 303.86 L752.88 301.7 L754.47 299.04 L756.06 295.93 L757.64 292.43 L759.23 288.61 L760.82 284.54 L762.41 280.31 L764 276" stroke="#80b7ff" stroke-width="3.4" fill="none"/>
-<path d="M495.88 223v12m0 -6H567.38m0 -6v12" stroke="#80b7ff" stroke-width="2" fill="none"/>
-<circle cx="495.88" cy="245" r="4.5" fill="#80b7ff" stroke="none" stroke-width="2"/>
-<circle cx="567.38" cy="245" r="4.5" fill="#80b7ff" stroke="none" stroke-width="2"/>
-<text x="582.38" y="229" dy=".35em" fill="#80b7ff" font-size="20" font-weight="500" text-anchor="start" font-family="Georgia, Times New Roman, serif">λ / 2</text>
-<text x="877" y="120" dy=".35em" fill="#b7cde4" font-size="15" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">R0</text>
-<rect x="852" y="142" width="50" height="26" rx="5" fill="#66e6ce" stroke="none" stroke-width="1.5"/>
-<text x="877" y="155" dy=".35em" fill="#0e2035" font-size="16" font-weight="750" text-anchor="middle">A</text>
-<path d="M877 168C877 210 853.0 202 853.0 249" stroke="#66e6ce" stroke-width="1.9" fill="none"/>
-<path d="M877 168C877 210 934.0 202 934.0 249" stroke="#66e6ce" stroke-width="1.9" fill="none"/>
-<path d="M877 168C877 210 1015.0 202 1015.0 249" stroke="#66e6ce" stroke-width="1.9" fill="none"/>
-<path d="M877 168C877 210 1096.0 202 1096.0 249" stroke="#66e6ce" stroke-width="1.9" fill="none"/>
-<text x="958" y="120" dy=".35em" fill="#b7cde4" font-size="15" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">R1</text>
-<rect x="933" y="142" width="50" height="26" rx="5" fill="#80b7ff" stroke="none" stroke-width="1.5"/>
-<text x="958" y="155" dy=".35em" fill="#0e2035" font-size="16" font-weight="750" text-anchor="middle">B</text>
-<path d="M958 168C958 210 869.0 202 869.0 249" stroke="#80b7ff" stroke-width="1.9" fill="none"/>
-<path d="M958 168C958 210 950.0 202 950.0 249" stroke="#80b7ff" stroke-width="1.9" fill="none"/>
-<path d="M958 168C958 210 1031.0 202 1031.0 249" stroke="#80b7ff" stroke-width="1.9" fill="none"/>
-<path d="M958 168C958 210 1112.0 202 1112.0 249" stroke="#80b7ff" stroke-width="1.9" fill="none"/>
-<text x="1039" y="120" dy=".35em" fill="#b7cde4" font-size="15" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">R2</text>
-<rect x="1014" y="142" width="50" height="26" rx="5" fill="#ffb974" stroke="none" stroke-width="1.5"/>
-<text x="1039" y="155" dy=".35em" fill="#0e2035" font-size="16" font-weight="750" text-anchor="middle">C</text>
-<path d="M1039 168C1039 210 885.0 202 885.0 249" stroke="#ffb974" stroke-width="1.9" fill="none"/>
-<path d="M1039 168C1039 210 966.0 202 966.0 249" stroke="#ffb974" stroke-width="1.9" fill="none"/>
-<path d="M1039 168C1039 210 1047.0 202 1047.0 249" stroke="#ffb974" stroke-width="1.9" fill="none"/>
-<path d="M1039 168C1039 210 1128.0 202 1128.0 249" stroke="#ffb974" stroke-width="1.9" fill="none"/>
-<text x="1120" y="120" dy=".35em" fill="#b7cde4" font-size="15" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">R3</text>
-<rect x="1095" y="142" width="50" height="26" rx="5" fill="#c4b1ff" stroke="none" stroke-width="1.5"/>
-<text x="1120" y="155" dy=".35em" fill="#0e2035" font-size="16" font-weight="750" text-anchor="middle">D</text>
-<path d="M1120 168C1120 210 901.0 202 901.0 249" stroke="#c4b1ff" stroke-width="1.9" fill="none"/>
-<path d="M1120 168C1120 210 982.0 202 982.0 249" stroke="#c4b1ff" stroke-width="1.9" fill="none"/>
-<path d="M1120 168C1120 210 1063.0 202 1063.0 249" stroke="#c4b1ff" stroke-width="1.9" fill="none"/>
-<path d="M1120 168C1120 210 1144.0 202 1144.0 249" stroke="#c4b1ff" stroke-width="1.9" fill="none"/>
-<rect x="842" y="248" width="70" height="45" rx="6" fill="#162f47" stroke="#324960" stroke-width="1.5"/>
-<rect x="846" y="254" width="14" height="33" rx="3" fill="#66e6ce" stroke="none" stroke-width="1.5"/>
-<text x="853" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">A</text>
-<rect x="862" y="254" width="14" height="33" rx="3" fill="#80b7ff" stroke="none" stroke-width="1.5"/>
-<text x="869" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">B</text>
-<rect x="878" y="254" width="14" height="33" rx="3" fill="#ffb974" stroke="none" stroke-width="1.5"/>
-<text x="885" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">C</text>
-<rect x="894" y="254" width="14" height="33" rx="3" fill="#c4b1ff" stroke="none" stroke-width="1.5"/>
-<text x="901" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">D</text>
-<rect x="923" y="248" width="70" height="45" rx="6" fill="#162f47" stroke="#324960" stroke-width="1.5"/>
-<rect x="927" y="254" width="14" height="33" rx="3" fill="#66e6ce" stroke="none" stroke-width="1.5"/>
-<text x="934" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">A</text>
-<rect x="943" y="254" width="14" height="33" rx="3" fill="#80b7ff" stroke="none" stroke-width="1.5"/>
-<text x="950" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">B</text>
-<rect x="959" y="254" width="14" height="33" rx="3" fill="#ffb974" stroke="none" stroke-width="1.5"/>
-<text x="966" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">C</text>
-<rect x="975" y="254" width="14" height="33" rx="3" fill="#c4b1ff" stroke="none" stroke-width="1.5"/>
-<text x="982" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">D</text>
-<rect x="1004" y="248" width="70" height="45" rx="6" fill="#162f47" stroke="#324960" stroke-width="1.5"/>
-<rect x="1008" y="254" width="14" height="33" rx="3" fill="#66e6ce" stroke="none" stroke-width="1.5"/>
-<text x="1015" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">A</text>
-<rect x="1024" y="254" width="14" height="33" rx="3" fill="#80b7ff" stroke="none" stroke-width="1.5"/>
-<text x="1031" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">B</text>
-<rect x="1040" y="254" width="14" height="33" rx="3" fill="#ffb974" stroke="none" stroke-width="1.5"/>
-<text x="1047" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">C</text>
-<rect x="1056" y="254" width="14" height="33" rx="3" fill="#c4b1ff" stroke="none" stroke-width="1.5"/>
-<text x="1063" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">D</text>
-<rect x="1085" y="248" width="70" height="45" rx="6" fill="#162f47" stroke="#324960" stroke-width="1.5"/>
-<rect x="1089" y="254" width="14" height="33" rx="3" fill="#66e6ce" stroke="none" stroke-width="1.5"/>
-<text x="1096" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">A</text>
-<rect x="1105" y="254" width="14" height="33" rx="3" fill="#80b7ff" stroke="none" stroke-width="1.5"/>
-<text x="1112" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">B</text>
-<rect x="1121" y="254" width="14" height="33" rx="3" fill="#ffb974" stroke="none" stroke-width="1.5"/>
-<text x="1128" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">C</text>
-<rect x="1137" y="254" width="14" height="33" rx="3" fill="#c4b1ff" stroke="none" stroke-width="1.5"/>
-<text x="1144" y="271" dy=".35em" fill="#0e2035" font-size="12" font-weight="700" text-anchor="middle">D</text>
+<rect x="1" y="1" width="1198" height="388" rx="18" fill="#f5f3ee" stroke="#cbd2cd" stroke-width="1.5"/>
+<path d="M400 36 L400 354" stroke="#cbd2cd" stroke-width="1.5" fill="none"/>
+<path d="M800 36 L800 354" stroke="#cbd2cd" stroke-width="1.5" fill="none"/>
+<text x="38" y="37" dy=".35em" fill="#00766b" font-size="15" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" letter-spacing="1.4">01   GEOMETRY</text>
+<text x="38" y="74" dy=".35em" fill="#182b36" font-size="27" font-weight="680" text-anchor="start">Vector projection</text>
+<text x="38" y="350" dy=".35em" fill="#53676b" font-size="17" font-weight="480" text-anchor="start">Unit vector u, horizontal length cos θ</text>
+<text x="438" y="37" dy=".35em" fill="#00766b" font-size="15" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" letter-spacing="1.4">02   PHYSICS</text>
+<text x="438" y="74" dy=".35em" fill="#182b36" font-size="27" font-weight="680" text-anchor="start">Waves at fixed speed</text>
+<text x="438" y="350" dy=".35em" fill="#53676b" font-size="17" font-weight="480" text-anchor="start">Twice the frequency, half the spacing</text>
+<text x="838" y="37" dy=".35em" fill="#00766b" font-size="15" font-weight="700" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" letter-spacing="1.4">03   ENGINEERING</text>
+<text x="838" y="74" dy=".35em" fill="#182b36" font-size="27" font-weight="680" text-anchor="start">All-gather</text>
+<text x="838" y="350" dy=".35em" fill="#53676b" font-size="17" font-weight="480" text-anchor="start">Every rank receives the full vector</text>
+<path d="M76 307 L264 307" stroke="#cbd2cd" stroke-width="1" fill="none"/>
+<path d="M76 307 L76 119" stroke="#cbd2cd" stroke-width="1" fill="none"/>
+<path d="M76 260 L264 260" stroke="#cbd2cd" stroke-width="1" fill="none"/>
+<path d="M123 307 L123 119" stroke="#cbd2cd" stroke-width="1" fill="none"/>
+<path d="M76 166 L264 166" stroke="#cbd2cd" stroke-width="1" fill="none"/>
+<path d="M217 307 L217 119" stroke="#cbd2cd" stroke-width="1" fill="none"/>
+<path d="M76 119 L264 119" stroke="#cbd2cd" stroke-width="1" fill="none"/>
+<path d="M264 307 L264 119" stroke="#cbd2cd" stroke-width="1" fill="none"/>
+<circle cx="170" cy="213" r="94" fill="none" stroke="#53676b" stroke-width="1.6"/>
+<path d="M44 213 L316 213" stroke="#53676b" stroke-width="1.6" fill="none"/>
+<path d="M319 213 L310 218 L310 208 Z" stroke="none" stroke-width="0" fill="#53676b"/>
+<path d="M170 311 L170 108" stroke="#53676b" stroke-width="1.6" fill="none"/>
+<path d="M170 105 L175 114 L165 114 Z" stroke="none" stroke-width="0" fill="#53676b"/>
+<path d="M170 213L229.89 213L229.89 140.55Z" stroke="none" stroke-width="0" fill="#dde7e1"/>
+<path d="M208 213 A38 38 0 0 0 194.21 183.71" stroke="#b14319" stroke-width="2" fill="none"/>
+<path d="M229.89 213 L229.89 140.55" stroke="#b14319" stroke-width="2.4" fill="none" stroke-dasharray="5 5"/>
+<path d="M170 213 L229.89 213" stroke="#00766b" stroke-width="5" fill="none"/>
+<path d="M170 213 L229.89 140.55" stroke="#182b36" stroke-width="3" fill="none"/>
+<path d="M218.89 213v-11h11" stroke="#00766b" stroke-width="1.5" fill="none"/>
+<circle cx="229.89" cy="140.55" r="6" fill="#00766b" stroke="#f5f3ee" stroke-width="2"/>
+<circle cx="170" cy="213" r="4" fill="#182b36" stroke="none" stroke-width="2"/>
+<text x="215" y="191" dy=".35em" fill="#b14319" font-size="20" font-weight="600" text-anchor="middle" font-family="Georgia, Times New Roman, serif">θ</text>
+<text x="201" y="235" dy=".35em" fill="#00766b" font-size="18" font-weight="500" text-anchor="middle" font-family="Georgia, Times New Roman, serif">cos θ</text>
+<text x="245" y="132" dy=".35em" fill="#182b36" font-size="22" font-weight="650" text-anchor="start" font-family="Georgia, Times New Roman, serif" font-style="italic">u</text>
+<text x="327" y="213" dy=".35em" fill="#53676b" font-size="18" font-weight="500" text-anchor="start" font-family="Georgia, Times New Roman, serif">x</text>
+<text x="442" y="165" dy=".35em" fill="#00766b" font-size="21" font-weight="600" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">f</text>
+<path d="M478 165 L764 165" stroke="#cbd2cd" stroke-width="1.5" fill="none"/>
+<path d="M478 165 L479.59 162.84 L481.18 160.69 L482.77 158.55 L484.36 156.46 L485.94 154.4 L487.53 152.39 L489.12 150.45 L490.71 148.57 L492.3 146.78 L493.89 145.07 L495.48 143.47 L497.07 141.96 L498.66 140.57 L500.24 139.3 L501.83 138.15 L503.42 137.14 L505.01 136.26 L506.6 135.52 L508.19 134.92 L509.78 134.47 L511.37 134.17 L512.96 134.02 L514.54 134.02 L516.13 134.17 L517.72 134.47 L519.31 134.92 L520.9 135.52 L522.49 136.26 L524.08 137.14 L525.67 138.15 L527.26 139.3 L528.84 140.57 L530.43 141.96 L532.02 143.47 L533.61 145.07 L535.2 146.78 L536.79 148.57 L538.38 150.45 L539.97 152.39 L541.56 154.4 L543.14 156.46 L544.73 158.55 L546.32 160.69 L547.91 162.84 L549.5 165 L551.09 167.16 L552.68 169.31 L554.27 171.45 L555.86 173.54 L557.44 175.6 L559.03 177.61 L560.62 179.55 L562.21 181.43 L563.8 183.22 L565.39 184.93 L566.98 186.53 L568.57 188.04 L570.16 189.43 L571.74 190.7 L573.33 191.85 L574.92 192.86 L576.51 193.74 L578.1 194.48 L579.69 195.08 L581.28 195.53 L582.87 195.83 L584.46 195.98 L586.04 195.98 L587.63 195.83 L589.22 195.53 L590.81 195.08 L592.4 194.48 L593.99 193.74 L595.58 192.86 L597.17 191.85 L598.76 190.7 L600.34 189.43 L601.93 188.04 L603.52 186.53 L605.11 184.93 L606.7 183.22 L608.29 181.43 L609.88 179.55 L611.47 177.61 L613.06 175.6 L614.64 173.54 L616.23 171.45 L617.82 169.31 L619.41 167.16 L621 165 L622.59 162.84 L624.18 160.69 L625.77 158.55 L627.36 156.46 L628.94 154.4 L630.53 152.39 L632.12 150.45 L633.71 148.57 L635.3 146.78 L636.89 145.07 L638.48 143.47 L640.07 141.96 L641.66 140.57 L643.24 139.3 L644.83 138.15 L646.42 137.14 L648.01 136.26 L649.6 135.52 L651.19 134.92 L652.78 134.47 L654.37 134.17 L655.96 134.02 L657.54 134.02 L659.13 134.17 L660.72 134.47 L662.31 134.92 L663.9 135.52 L665.49 136.26 L667.08 137.14 L668.67 138.15 L670.26 139.3 L671.84 140.57 L673.43 141.96 L675.02 143.47 L676.61 145.07 L678.2 146.78 L679.79 148.57 L681.38 150.45 L682.97 152.39 L684.56 154.4 L686.14 156.46 L687.73 158.55 L689.32 160.69 L690.91 162.84 L692.5 165 L694.09 167.16 L695.68 169.31 L697.27 171.45 L698.86 173.54 L700.44 175.6 L702.03 177.61 L703.62 179.55 L705.21 181.43 L706.8 183.22 L708.39 184.93 L709.98 186.53 L711.57 188.04 L713.16 189.43 L714.74 190.7 L716.33 191.85 L717.92 192.86 L719.51 193.74 L721.1 194.48 L722.69 195.08 L724.28 195.53 L725.87 195.83 L727.46 195.98 L729.04 195.98 L730.63 195.83 L732.22 195.53 L733.81 195.08 L735.4 194.48 L736.99 193.74 L738.58 192.86 L740.17 191.85 L741.76 190.7 L743.34 189.43 L744.93 188.04 L746.52 186.53 L748.11 184.93 L749.7 183.22 L751.29 181.43 L752.88 179.55 L754.47 177.61 L756.06 175.6 L757.64 173.54 L759.23 171.45 L760.82 169.31 L762.41 167.16 L764 165" stroke="#00766b" stroke-width="3.4" fill="none"/>
+<path d="M513.75 112v12m0 -6H656.75m0 -6v12" stroke="#00766b" stroke-width="2" fill="none"/>
+<circle cx="513.75" cy="134" r="4.5" fill="#00766b" stroke="none" stroke-width="2"/>
+<circle cx="656.75" cy="134" r="4.5" fill="#00766b" stroke="none" stroke-width="2"/>
+<text x="671.75" y="118" dy=".35em" fill="#00766b" font-size="20" font-weight="500" text-anchor="start" font-family="Georgia, Times New Roman, serif">λ</text>
+<text x="442" y="276" dy=".35em" fill="#3c54ac" font-size="21" font-weight="600" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic">2f</text>
+<path d="M478 276 L764 276" stroke="#cbd2cd" stroke-width="1.5" fill="none"/>
+<path d="M478 276 L479.59 271.69 L481.18 267.46 L482.77 263.39 L484.36 259.57 L485.94 256.07 L487.53 252.96 L489.12 250.3 L490.71 248.14 L492.3 246.52 L493.89 245.47 L495.48 245.02 L497.07 245.17 L498.66 245.92 L500.24 247.26 L501.83 249.15 L503.42 251.57 L505.01 254.47 L506.6 257.78 L508.19 261.45 L509.78 265.4 L511.37 269.55 L512.96 273.84 L514.54 278.16 L516.13 282.45 L517.72 286.6 L519.31 290.55 L520.9 294.22 L522.49 297.53 L524.08 300.43 L525.67 302.85 L527.26 304.74 L528.84 306.08 L530.43 306.83 L532.02 306.98 L533.61 306.53 L535.2 305.48 L536.79 303.86 L538.38 301.7 L539.97 299.04 L541.56 295.93 L543.14 292.43 L544.73 288.61 L546.32 284.54 L547.91 280.31 L549.5 276 L551.09 271.69 L552.68 267.46 L554.27 263.39 L555.86 259.57 L557.44 256.07 L559.03 252.96 L560.62 250.3 L562.21 248.14 L563.8 246.52 L565.39 245.47 L566.98 245.02 L568.57 245.17 L570.16 245.92 L571.74 247.26 L573.33 249.15 L574.92 251.57 L576.51 254.47 L578.1 257.78 L579.69 261.45 L581.28 265.4 L582.87 269.55 L584.46 273.84 L586.04 278.16 L587.63 282.45 L589.22 286.6 L590.81 290.55 L592.4 294.22 L593.99 297.53 L595.58 300.43 L597.17 302.85 L598.76 304.74 L600.34 306.08 L601.93 306.83 L603.52 306.98 L605.11 306.53 L606.7 305.48 L608.29 303.86 L609.88 301.7 L611.47 299.04 L613.06 295.93 L614.64 292.43 L616.23 288.61 L617.82 284.54 L619.41 280.31 L621 276 L622.59 271.69 L624.18 267.46 L625.77 263.39 L627.36 259.57 L628.94 256.07 L630.53 252.96 L632.12 250.3 L633.71 248.14 L635.3 246.52 L636.89 245.47 L638.48 245.02 L640.07 245.17 L641.66 245.92 L643.24 247.26 L644.83 249.15 L646.42 251.57 L648.01 254.47 L649.6 257.78 L651.19 261.45 L652.78 265.4 L654.37 269.55 L655.96 273.84 L657.54 278.16 L659.13 282.45 L660.72 286.6 L662.31 290.55 L663.9 294.22 L665.49 297.53 L667.08 300.43 L668.67 302.85 L670.26 304.74 L671.84 306.08 L673.43 306.83 L675.02 306.98 L676.61 306.53 L678.2 305.48 L679.79 303.86 L681.38 301.7 L682.97 299.04 L684.56 295.93 L686.14 292.43 L687.73 288.61 L689.32 284.54 L690.91 280.31 L692.5 276 L694.09 271.69 L695.68 267.46 L697.27 263.39 L698.86 259.57 L700.44 256.07 L702.03 252.96 L703.62 250.3 L705.21 248.14 L706.8 246.52 L708.39 245.47 L709.98 245.02 L711.57 245.17 L713.16 245.92 L714.74 247.26 L716.33 249.15 L717.92 251.57 L719.51 254.47 L721.1 257.78 L722.69 261.45 L724.28 265.4 L725.87 269.55 L727.46 273.84 L729.04 278.16 L730.63 282.45 L732.22 286.6 L733.81 290.55 L735.4 294.22 L736.99 297.53 L738.58 300.43 L740.17 302.85 L741.76 304.74 L743.34 306.08 L744.93 306.83 L746.52 306.98 L748.11 306.53 L749.7 305.48 L751.29 303.86 L752.88 301.7 L754.47 299.04 L756.06 295.93 L757.64 292.43 L759.23 288.61 L760.82 284.54 L762.41 280.31 L764 276" stroke="#3c54ac" stroke-width="3.4" fill="none"/>
+<path d="M495.88 223v12m0 -6H567.38m0 -6v12" stroke="#3c54ac" stroke-width="2" fill="none"/>
+<circle cx="495.88" cy="245" r="4.5" fill="#3c54ac" stroke="none" stroke-width="2"/>
+<circle cx="567.38" cy="245" r="4.5" fill="#3c54ac" stroke="none" stroke-width="2"/>
+<text x="582.38" y="229" dy=".35em" fill="#3c54ac" font-size="20" font-weight="500" text-anchor="start" font-family="Georgia, Times New Roman, serif">λ / 2</text>
+<text x="877" y="120" dy=".35em" fill="#53676b" font-size="15" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">R0</text>
+<rect x="852" y="142" width="50" height="26" rx="5" fill="#00766b" stroke="none" stroke-width="1.5"/>
+<text x="877" y="155" dy=".35em" fill="#f5f3ee" font-size="16" font-weight="750" text-anchor="middle">A</text>
+<path d="M877 168C877 210 853.0 202 853.0 249" stroke="#00766b" stroke-width="1.9" fill="none"/>
+<path d="M877 168C877 210 934.0 202 934.0 249" stroke="#00766b" stroke-width="1.9" fill="none"/>
+<path d="M877 168C877 210 1015.0 202 1015.0 249" stroke="#00766b" stroke-width="1.9" fill="none"/>
+<path d="M877 168C877 210 1096.0 202 1096.0 249" stroke="#00766b" stroke-width="1.9" fill="none"/>
+<text x="958" y="120" dy=".35em" fill="#53676b" font-size="15" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">R1</text>
+<rect x="933" y="142" width="50" height="26" rx="5" fill="#3c54ac" stroke="none" stroke-width="1.5"/>
+<text x="958" y="155" dy=".35em" fill="#f5f3ee" font-size="16" font-weight="750" text-anchor="middle">B</text>
+<path d="M958 168C958 210 869.0 202 869.0 249" stroke="#3c54ac" stroke-width="1.9" fill="none"/>
+<path d="M958 168C958 210 950.0 202 950.0 249" stroke="#3c54ac" stroke-width="1.9" fill="none"/>
+<path d="M958 168C958 210 1031.0 202 1031.0 249" stroke="#3c54ac" stroke-width="1.9" fill="none"/>
+<path d="M958 168C958 210 1112.0 202 1112.0 249" stroke="#3c54ac" stroke-width="1.9" fill="none"/>
+<text x="1039" y="120" dy=".35em" fill="#53676b" font-size="15" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">R2</text>
+<rect x="1014" y="142" width="50" height="26" rx="5" fill="#b14319" stroke="none" stroke-width="1.5"/>
+<text x="1039" y="155" dy=".35em" fill="#f5f3ee" font-size="16" font-weight="750" text-anchor="middle">C</text>
+<path d="M1039 168C1039 210 885.0 202 885.0 249" stroke="#b14319" stroke-width="1.9" fill="none"/>
+<path d="M1039 168C1039 210 966.0 202 966.0 249" stroke="#b14319" stroke-width="1.9" fill="none"/>
+<path d="M1039 168C1039 210 1047.0 202 1047.0 249" stroke="#b14319" stroke-width="1.9" fill="none"/>
+<path d="M1039 168C1039 210 1128.0 202 1128.0 249" stroke="#b14319" stroke-width="1.9" fill="none"/>
+<text x="1120" y="120" dy=".35em" fill="#53676b" font-size="15" font-weight="600" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">R3</text>
+<rect x="1095" y="142" width="50" height="26" rx="5" fill="#70509a" stroke="none" stroke-width="1.5"/>
+<text x="1120" y="155" dy=".35em" fill="#f5f3ee" font-size="16" font-weight="750" text-anchor="middle">D</text>
+<path d="M1120 168C1120 210 901.0 202 901.0 249" stroke="#70509a" stroke-width="1.9" fill="none"/>
+<path d="M1120 168C1120 210 982.0 202 982.0 249" stroke="#70509a" stroke-width="1.9" fill="none"/>
+<path d="M1120 168C1120 210 1063.0 202 1063.0 249" stroke="#70509a" stroke-width="1.9" fill="none"/>
+<path d="M1120 168C1120 210 1144.0 202 1144.0 249" stroke="#70509a" stroke-width="1.9" fill="none"/>
+<rect x="842" y="248" width="70" height="45" rx="6" fill="#fffefa" stroke="#cbd2cd" stroke-width="1.5"/>
+<rect x="846" y="254" width="14" height="33" rx="3" fill="#00766b" stroke="none" stroke-width="1.5"/>
+<text x="853" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">A</text>
+<rect x="862" y="254" width="14" height="33" rx="3" fill="#3c54ac" stroke="none" stroke-width="1.5"/>
+<text x="869" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">B</text>
+<rect x="878" y="254" width="14" height="33" rx="3" fill="#b14319" stroke="none" stroke-width="1.5"/>
+<text x="885" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">C</text>
+<rect x="894" y="254" width="14" height="33" rx="3" fill="#70509a" stroke="none" stroke-width="1.5"/>
+<text x="901" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">D</text>
+<rect x="923" y="248" width="70" height="45" rx="6" fill="#fffefa" stroke="#cbd2cd" stroke-width="1.5"/>
+<rect x="927" y="254" width="14" height="33" rx="3" fill="#00766b" stroke="none" stroke-width="1.5"/>
+<text x="934" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">A</text>
+<rect x="943" y="254" width="14" height="33" rx="3" fill="#3c54ac" stroke="none" stroke-width="1.5"/>
+<text x="950" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">B</text>
+<rect x="959" y="254" width="14" height="33" rx="3" fill="#b14319" stroke="none" stroke-width="1.5"/>
+<text x="966" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">C</text>
+<rect x="975" y="254" width="14" height="33" rx="3" fill="#70509a" stroke="none" stroke-width="1.5"/>
+<text x="982" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">D</text>
+<rect x="1004" y="248" width="70" height="45" rx="6" fill="#fffefa" stroke="#cbd2cd" stroke-width="1.5"/>
+<rect x="1008" y="254" width="14" height="33" rx="3" fill="#00766b" stroke="none" stroke-width="1.5"/>
+<text x="1015" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">A</text>
+<rect x="1024" y="254" width="14" height="33" rx="3" fill="#3c54ac" stroke="none" stroke-width="1.5"/>
+<text x="1031" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">B</text>
+<rect x="1040" y="254" width="14" height="33" rx="3" fill="#b14319" stroke="none" stroke-width="1.5"/>
+<text x="1047" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">C</text>
+<rect x="1056" y="254" width="14" height="33" rx="3" fill="#70509a" stroke="none" stroke-width="1.5"/>
+<text x="1063" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">D</text>
+<rect x="1085" y="248" width="70" height="45" rx="6" fill="#fffefa" stroke="#cbd2cd" stroke-width="1.5"/>
+<rect x="1089" y="254" width="14" height="33" rx="3" fill="#00766b" stroke="none" stroke-width="1.5"/>
+<text x="1096" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">A</text>
+<rect x="1105" y="254" width="14" height="33" rx="3" fill="#3c54ac" stroke="none" stroke-width="1.5"/>
+<text x="1112" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">B</text>
+<rect x="1121" y="254" width="14" height="33" rx="3" fill="#b14319" stroke="none" stroke-width="1.5"/>
+<text x="1128" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">C</text>
+<rect x="1137" y="254" width="14" height="33" rx="3" fill="#70509a" stroke="none" stroke-width="1.5"/>
+<text x="1144" y="271" dy=".35em" fill="#f5f3ee" font-size="12" font-weight="700" text-anchor="middle">D</text>
 </g>
 </svg>

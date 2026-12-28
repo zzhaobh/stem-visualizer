@@ -11,7 +11,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from manim_backend import (FPS, HEIGHT, WIDTH, _extract_gif, _make_overview,
+from manim_backend import (FPS, HEIGHT, THEMES, WIDTH, _extract_gif, _make_overview,
                            prepare_output_dir)
 
 MODES = ('sync', 'window', 'assemble')
@@ -28,12 +28,13 @@ def draw(mode: str, movie: Path) -> str:
     font = next((name for name in names if name in available), None)
     if font is None:
         raise RuntimeError('An installed CJK Pango font is required')
-    colors = ('#2676B8', '#148875', '#C37C32')
-    ink, muted, line = '#182B36', '#566976', '#CAD3D7'
+    palette = THEMES['light']
+    colors = (palette['blue'], palette['teal'], palette['amber'])
+    ink, muted, line = palette['ink'], palette['muted'], palette['line']
 
     class VLAScene(Scene):
         def construct(self):
-            self.camera.background_color = '#F5F3EE'
+            self.camera.background_color = palette['paper']
             def text(label, size=22, color=ink):
                 return Text(label, font=font, font_size=size, color=color)
             def robot(pose=0):
@@ -50,7 +51,7 @@ def draw(mode: str, movie: Path) -> str:
             def tile(row, index, width=1.03):
                 body=RoundedRectangle(width=width,height=0.70,corner_radius=0.06,
                     stroke_color=colors[row],stroke_width=1.7,
-                    fill_color='#FFFFFF',fill_opacity=1)
+                    fill_color=palette['bg'],fill_opacity=1)
                 if row==0:
                     content=robot(index%3).scale(0.80)
                 else:
@@ -67,7 +68,7 @@ def draw(mode: str, movie: Path) -> str:
             labels=['视觉 · K 路','状态','动作']
             self.add(text('episode A',20,muted).move_to([-3.05,2.65,0]))
             task=VGroup(RoundedRectangle(width=3.15,height=0.53,corner_radius=0.06,
-                stroke_color=line,fill_color='#E8ECEC',fill_opacity=1),text('稳定任务上下文',19,muted))
+                stroke_color=line,fill_color=palette['track'],fill_opacity=1),text('稳定任务上下文',19,muted))
             task.move_to([0,-2.67,0]);self.add(task)
             for row,y in enumerate(ys):
                 self.add(text(labels[row],22,colors[row]).move_to([-5.75,y,0]),
@@ -108,7 +109,7 @@ def draw(mode: str, movie: Path) -> str:
                 self.remove(*[obj for track in tracks for obj in track])
                 for row,track in enumerate(tracks):self.add(*track[:2])
                 sample=RoundedRectangle(width=4.55,height=4.6,corner_radius=0.12,
-                    stroke_color=line,stroke_width=2,fill_color='#FFFFFF',fill_opacity=0.5)
+                    stroke_color=line,stroke_width=2,fill_color=palette['bg'],fill_opacity=0.5)
                 sample.move_to([2.60,0.05,0]);self.add(sample,text('样本 · 同一 episode',22).move_to([2.60,2.43,0]))
                 self.add(text('来自 t0',17,muted).move_to([1.45,2.04,0]),text('来自 t1',17,muted).move_to([2.65,2.04,0]))
                 copies=[];animations=[]

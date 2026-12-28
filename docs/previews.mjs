@@ -32,7 +32,7 @@ async function capture(name, args, positions) {
 
   // Crop the actual SVG at its native dimensions. Omit controls that cannot work in a GIF.
   const clip = await page.evaluate(() => {
-    document.documentElement.dataset.theme = 'dark';
+    if (document.documentElement.dataset.theme !== 'light') throw Error('README examples must use the default light theme');
     const svg = document.querySelector('#canvas');
     const { width, height } = svg.viewBox.baseVal;
     Object.assign(svg.style, { position: 'fixed', top: 0, left: 0, zIndex: 10,

@@ -55,6 +55,7 @@
     "renderer/html.mjs",
     "stemviz/*.py",
     "stemviz/player.html",
+    "stemviz/palette.json",
     "examples/*.py"
   ],
   "scripts": {

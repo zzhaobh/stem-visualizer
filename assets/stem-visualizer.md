@@ -22,6 +22,8 @@ Customization comes from a small set of multiple-choice options, not a free-form
 
 ## 3. Design relations before pictures
 
+Keep the default warm beige theme (`light`) for every figure, poster and GIF in the same document. Use dark only when requested for the series. Preserve the identity colors of recurring quantities in all views.
+
 1. Call `gif_creator {action:"plan", brief:"<reader question and concept>"}`. Read `relationshipPlan`: multiple relation dimensions (temporal, spatial, ownership, dependency, quantitative, state, feedback), relational layout alternatives, visual techniques, the visual-encoding system (channel → meaning and guards), and the design system (roles, states, tokens). Read `motionPlan` for the scene contract.
 2. Prefer one coherent system canvas with a focal relation group and synchronized tracks over one GIF per arrow. Do not cap the number of semantic tracks; do split only for independent questions or verified legibility limits.
 3. Model entity lifecycle explicitly. Move consumes the source (leave an empty slot, not a second live entity). Copy keeps the source and must be justified, labelled, and traceable; reference keeps one canonical payload.

@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from stemviz import Circle, Line, Rect, Text
+from stemviz import Circle, Line, Rect, Text, css_variables
 from stemviz.mathviz import Experiment, NumberLine, Plane, barycenter, softmax
 
 
@@ -273,12 +273,13 @@ def gallery(directory):
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>数学直觉实验室 · STEM Visualizer</title>
 <style>
-body{font:16px/1.55 system-ui,sans-serif;color:#172337;margin:auto;max-width:1024px;padding:4vw;background:#f5f6f8}
-header{font:700 14px ui-monospace,monospace;color:#235ac7;letter-spacing:.11em}h1{margin:12px 0 4px}
-p{color:#536379;margin:0 0 26px}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-a{display:grid;gap:10px;align-content:space-between;border:1px solid #d9e0ea;padding:20px 24px;border-radius:14px;background:white;color:inherit;text-decoration:none}
-a:hover,a:focus-visible{border-color:#235ac7;box-shadow:0 5px 16px #235ac712}
-small{font-weight:650;color:#007969}strong{font-size:20px}span{font-size:14px;color:#235ac7}
+:root{color-scheme:light;""" + css_variables() + """}
+body{font:16px/1.55 system-ui,sans-serif;color:var(--ink);margin:auto;max-width:1024px;padding:4vw;background:var(--page)}
+header{font:700 14px ui-monospace,monospace;color:var(--teal);letter-spacing:.11em}h1{margin:12px 0 4px}
+p{color:var(--muted);margin:0 0 26px}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+a{display:grid;gap:10px;align-content:space-between;border:1px solid var(--line);padding:20px 24px;border-radius:14px;background:var(--paper);color:inherit;text-decoration:none}
+a:hover,a:focus-visible{border-color:var(--blue);box-shadow:0 5px 16px var(--blueSoft)}
+small{font-weight:650;color:var(--teal)}strong{font-size:20px}span{font-size:14px;color:var(--blue)}
 @media(max-width:720px){main{grid-template-columns:1fr}a{padding:16px}}
 </style><header>STEM VISUALIZER</header><h1>数学直觉实验室</h1>
 <p>先预测变化方向，再拖动图形或滑块。点击公式，看看每一项对应图中的哪一部分。</p>

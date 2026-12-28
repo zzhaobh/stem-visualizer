@@ -7,7 +7,7 @@ from pathlib import Path
 
 from examples import fsdp, grpo, moe, grpo_ruler, moe_balance, math_gallery, waves
 from stemviz.mathviz import Experiment, NumberLine, Plane, barycenter, softmax
-from stemviz import Animation, Arrow, Circle, GPU, Memory, PathShape, Tensor, Text, Token
+from stemviz import Animation, Arrow, Circle, GPU, Memory, PathShape, Tensor, Text, Token, palette
 
 
 def elements(frame):
@@ -15,6 +15,12 @@ def elements(frame):
 
 
 class AuthoringTests(unittest.TestCase):
+    def test_static_artwork_gets_an_independent_copy_of_the_player_colors(self):
+        copy = palette()
+        copy["paper"] = "#000000"
+        self.assertEqual(palette()["paper"], "#f5f3ee")
+        self.assertNotEqual(palette("dark")["paper"], palette()["paper"])
+
     def test_figure_is_portable_data_with_escaped_source_and_exclusive_output(self):
         source = "</script><script>alert(2)</script>"
         a = Animation("title", "topic", source)

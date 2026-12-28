@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { playerTemplate } from '../renderer/html.mjs';
 
 function browser() {
   if (process.env.STEM_BROWSER) return process.env.STEM_BROWSER;
@@ -24,7 +25,7 @@ function browser() {
 
 async function check(file) {
   const executable = browser();
-  const template = await readFile(new URL('../stemviz/player.html',import.meta.url),'utf8');
+  const template = await playerTemplate();
   const document = await readFile(file,'utf8');
   const marker = '<script type="application/json" id="film">';
   const cut = template.indexOf(marker)+marker.length;

@@ -180,6 +180,17 @@ function spark(scene) {
   });
 }
 
+// Keep the verifier's trusted shell identical to both the Python and Node exports.
+export async function playerTemplate() {
+  const [source, colors] = await Promise.all([
+    readFile(new URL('../stemviz/player.html', import.meta.url), 'utf8'),
+    readFile(new URL('../stemviz/palette.json', import.meta.url), 'utf8'),
+  ]);
+  const palettes = JSON.parse(colors);
+  return source.replace(/\/\* palette:(light|dark) \*\//g, (_, name) =>
+    Object.entries(palettes[name]).map(([key, color]) => '--' + key + ':' + color + ';').join(''));
+}
+
 export async function renderHtml(input,theme='light') {
   const story = validateStoryboard(input);
   if (!['light','dark'].includes(theme)) throw Error('Invalid HTML theme');
@@ -195,7 +206,7 @@ export async function renderHtml(input,theme='light') {
   const film = {title:story.title,topic:technical?'Spark   /   reduceByKey':'STEM   /   分镜',
     source:story.source,theme,badge:technical?'合成示例 · 路由仅作示意':'根据所给分镜逐步显示',
     variants:[{name:'默认',steps:sequence}]};
-  const template = await readFile(new URL('../stemviz/player.html',import.meta.url),'utf8');
+  const template = await playerTemplate();
   const marker = '<script type="application/json" id="film"></script>';
   const data = JSON.stringify(film).replaceAll('<','\\u003c');
   if (!template.includes(marker)) throw Error('Missing player placeholder');

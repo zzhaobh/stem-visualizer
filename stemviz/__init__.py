@@ -8,6 +8,17 @@ WIDTH, HEIGHT = 1120, 416
 COLORS = ("blue", "teal", "amber", "violet", "rose", "cyan")
 _TEMPLATE = Path(__file__).with_name("player.html")
 _MARKER = '<script type="application/json" id="film"></script>'
+_PALETTES = json.loads(_TEMPLATE.with_name("palette.json").read_text(encoding="utf-8"))
+
+
+def palette(theme="light"):
+    """Return a copy of the shared colors for custom artwork, including static SVG."""
+    return _PALETTES[theme].copy()
+
+
+def css_variables(theme="light"):
+    """Inline trusted colors in the same order as the Node renderer and verifier."""
+    return "".join(f"--{key}:{color};" for key, color in _PALETTES[theme].items())
 
 
 def _shape(kind, key, x, y, **attrs):
@@ -120,6 +131,8 @@ class _Figure:
     def _document(self, data):
         payload = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
         template = _TEMPLATE.read_text(encoding="utf-8")
+        for theme in ("light", "dark"):
+            template = template.replace(f"/* palette:{theme} */", css_variables(theme))
         if template.count(_MARKER) != 1:
             raise ValueError("Missing player placeholder")
         return template.replace(_MARKER, _MARKER.replace("</script>", payload.replace("<", r"\u003c")+"</script>"))

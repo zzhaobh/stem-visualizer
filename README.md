@@ -84,7 +84,7 @@ Give the agent a question, the relevant source or equation, and what the reader 
 | Where does each item go? | Track its identity through a split, transfer or merge. | [Spark key grouping](examples/spark.json) |
 | How does a system share its resources? | Show ownership and occupancy together as devices exchange data. | [Device memory animation](examples/fsdp.py) |
 
-Use the [visual vocabulary](docs/visual-vocabulary.md) to keep color, shape and motion consistent. For a Markdown article, embed an SVG or a short GIF with descriptive alt text and link to the source. Choose a frame that still makes the key relationship visible when paused.
+Use the [visual vocabulary](docs/visual-vocabulary.md) to keep color, shape and motion consistent. The default [palette](stemviz/palette.json) gives HTML figures, GIFs and previews the same warm beige canvas, blue-gray text and indigo, teal and burnt orange accents. For a dark series, select `theme="dark"` in Python and `--theme dark` in the CLI. For a Markdown article, embed an SVG or a short GIF with descriptive alt text and link to the source. Choose a frame that still makes the key relationship visible when paused.
 
 ## Author an animation in Python
 

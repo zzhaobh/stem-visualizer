@@ -22,10 +22,7 @@ FONT_CANDIDATES = (
     "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
     str(Path(os.environ.get('WINDIR', 'C:/Windows')) / 'Fonts' / 'msyh.ttc'),
 )
-THEMES = {
-    "light": {"bg": "#f5f3ee", "card": "#ffffff", "ink": "#182b36", "muted": "#566976", "line": "#c5cfd2", "accent": "#087f78", "wash": "#def2eb", "secondary": "#c37c32"},
-    "dark": {"bg": "#11232b", "card": "#1c343e", "ink": "#edf4f2", "muted": "#b4c8cb", "line": "#49636e", "accent": "#7dd9bc", "wash": "#254e4d", "secondary": "#edb76f"},
-}
+THEMES = json.loads((Path(__file__).resolve().parents[1] / "stemviz" / "palette.json").read_text(encoding="utf-8"))
 
 
 def _keys(value: Any, expected: set[str], context: str) -> None:
@@ -384,7 +381,7 @@ def _prepare(storyboard: dict, colors: dict, font_path: str) -> list[dict]:
                 mid = (mid[0] - 88, mid[1])
             elif abs((start[1] + start[3] / 2) - (end[1] + end[3] / 2)) >= 30:
                 mid = (mid[0] - 70, mid[1])
-            label = _box_text(edge["label"], 17, (mid[0] - label_width / 2, mid[1] - 15, label_width, 52), colors["accent"], fonts, "edge label")
+            label = _box_text(edge["label"], 17, (mid[0] - label_width / 2, mid[1] - 15, label_width, 52), colors["teal"], fonts, "edge label")
             label_height = len(label["lines"]) * label["lineHeight"]
             if label["x"] < 32 or label["x"] + label_width > WIDTH - 32 or label["y"] < 224 or label["y"] + label_height > 625:
                 raise ValueError("edge label overflow: split scene or shorten relationship label")
@@ -414,7 +411,7 @@ def _decorate(image, prepared: dict, colors: dict, scene_count: int):
     draw.text((1216, 35), f"{number:02d} / {scene_count:02d}", font=load_font(18), fill=colors["muted"], anchor="rt")
     for index in range(scene_count):
         x = 64 + index * (1152 / scene_count)
-        draw.rounded_rectangle((x, 702, x + 1152 / scene_count - 6, 707), radius=2, fill=colors["accent"] if index < number else colors["line"])
+        draw.rounded_rectangle((x, 702, x + 1152 / scene_count - 6, 707), radius=2, fill=colors["blue"] if index < number else colors["line"])
     return image
 
 
@@ -427,7 +424,7 @@ def _render_frame(prepared: dict, highlighted: int, colors: dict, scene_count: i
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
     from PIL import Image, ImageDraw
 
-    figure = Figure(figsize=(12.8, 7.2), dpi=100, facecolor=colors["bg"])
+    figure = Figure(figsize=(12.8, 7.2), dpi=100, facecolor=colors["paper"])
     canvas = FigureCanvasAgg(figure)
     axes = figure.add_axes((0, 0, 1, 1))
     axes.set(xlim=(0, WIDTH), ylim=(HEIGHT, 0))
@@ -435,11 +432,11 @@ def _render_frame(prepared: dict, highlighted: int, colors: dict, scene_count: i
     active_nodes = set(prepared["order"][:highlighted])
     for edge in prepared["edges"]:
         active = edge["from"] in active_nodes and edge["to"] in active_nodes
-        axes.add_patch(FancyArrowPatch(edge["a"], edge["b"], arrowstyle="-|>", mutation_scale=17, linewidth=2.3, color=colors["accent"] if active else colors["line"], connectionstyle="arc3,rad=0", shrinkA=0, shrinkB=0, zorder=1))
+        axes.add_patch(FancyArrowPatch(edge["a"], edge["b"], arrowstyle="-|>", mutation_scale=17, linewidth=2.3, color=colors["teal"] if active else colors["line"], connectionstyle="arc3,rad=0", shrinkA=0, shrinkB=0, zorder=1))
     for index, (x, y, width, height) in enumerate(prepared["positions"]):
         active = index in active_nodes
         axes.add_patch(FancyBboxPatch((x, y + 5), width, height, boxstyle="round,pad=0,rounding_size=15", facecolor=colors["line"], edgecolor="none", alpha=0.18, zorder=2))
-        axes.add_patch(FancyBboxPatch((x, y), width, height, boxstyle="round,pad=0,rounding_size=15", facecolor=colors["wash"] if active else colors["card"], edgecolor=colors["accent"] if active else colors["line"], linewidth=2 if active else 1, zorder=3))
+        axes.add_patch(FancyBboxPatch((x, y), width, height, boxstyle="round,pad=0,rounding_size=15", facecolor=colors["blueSoft"] if active else colors["bg"], edgecolor=colors["blue"] if active else colors["line"], linewidth=2 if active else 1, zorder=3))
     canvas.draw()
     image = Image.fromarray(np.asarray(canvas.buffer_rgba())[:, :, :3].copy())
     figure.clear()
@@ -447,12 +444,12 @@ def _render_frame(prepared: dict, highlighted: int, colors: dict, scene_count: i
     badge_font = load_font(16)
     for index, ((x, y, width, height), boxes) in enumerate(zip(prepared["positions"], prepared["nodes"])):
         active = index in active_nodes
-        draw.rounded_rectangle((x + 20, y + 13, x + 50, y + 35), radius=6, fill=colors["accent"] if active else colors["line"])
-        draw.text((x + 27, y + 16), str(prepared["order"].index(index) + 1).zfill(2), font=badge_font, fill=colors["bg"], anchor="lt")
+        draw.rounded_rectangle((x + 20, y + 13, x + 50, y + 35), radius=6, fill=colors["blue"] if active else colors["line"])
+        draw.text((x + 27, y + 16), str(prepared["order"].index(index) + 1).zfill(2), font=badge_font, fill=colors["paper"] if active else colors["muted"], anchor="lt")
         for item in boxes:
             _draw_text(draw, item)
     for edge in prepared["edges"]:
-        _draw_text(draw, edge["label"], colors["bg"])
+        _draw_text(draw, edge["label"], colors["paper"])
     return _decorate(image, prepared, colors, scene_count)
 
 
@@ -469,9 +466,9 @@ def _chart_frames(prepared: dict, colors: dict, scene_count: int, engine: str):
     from PIL import Image
 
     chart = prepared["scene"]["chart"]
-    figure = Figure(figsize=(12.8, 7.2), dpi=100, facecolor=colors["bg"])
+    figure = Figure(figsize=(12.8, 7.2), dpi=100, facecolor=colors["paper"])
     canvas = FigureCanvasAgg(figure)
-    axes = figure.add_axes((0.12, 0.24, 0.81, 0.37), facecolor=colors["bg"])
+    axes = figure.add_axes((0.12, 0.24, 0.81, 0.37), facecolor=colors["paper"])
     font = FontProperties(fname=_font_path(), size=13)
     axes.set_autoscale_on(False)
     count = len(chart["categories"])
@@ -488,7 +485,7 @@ def _chart_frames(prepared: dict, colors: dict, scene_count: int, engine: str):
     axes.set_axisbelow(True)
     for spine in axes.spines.values():
         spine.set_color(colors["line"])
-    series_colors = [colors["accent"], colors["secondary"], colors["ink"]]
+    series_colors = [colors["blue"], colors["teal"], colors["amber"]]
     handles = [(Patch(facecolor=series_colors[index], label=item["label"]) if chart["type"] == "bar" else Line2D([], [], color=series_colors[index], marker="o", label=item["label"])) for index, item in enumerate(chart["series"])]
     legend = axes.legend(handles=handles, prop=font, loc="lower left", bbox_to_anchor=(0, 1.02), borderaxespad=0, ncol=len(chart["series"]), frameon=False, labelcolor=colors["ink"])
     # Camera tracks collections/lines/patches/text and hides prior snapshots. Keep
@@ -567,13 +564,14 @@ def _palette(colors: dict):
     from PIL import Image, ImageColor
 
     entries = []
-    background = ImageColor.getrgb(colors["bg"])
-    for color in colors.values():
-        rgb = ImageColor.getrgb(color)
+    background = ImageColor.getrgb(colors["paper"])
+    # Eight 32-color ramps keep every native role in the global 256-entry GIF table.
+    for role in ("ink", "muted", "line", "bg", "blue", "blueSoft", "teal", "amber"):
+        rgb = ImageColor.getrgb(colors[role])
         for step in range(32):
             entries.extend(round(background[channel] + (rgb[channel] - background[channel]) * step / 31) for channel in range(3))
     image = Image.new("P", (1, 1))
-    image.putpalette(entries[:768])
+    image.putpalette(entries)
     return image
 
 
@@ -605,7 +603,7 @@ def _check_output_size(path: Path) -> None:
 
 def render_storyboard(storyboard: dict, output_dir: str | Path, theme: str = "light", animation_engine: str = "matplotlib") -> dict:
     """Render bounded frames, write a single-palette GIF, then measure the file."""
-    from PIL import GifImagePlugin, Image
+    from PIL import GifImagePlugin, Image, ImageColor
 
     validate_storyboard(storyboard)
     if not isinstance(theme, str) or theme not in THEMES:
@@ -621,7 +619,7 @@ def render_storyboard(storyboard: dict, output_dir: str | Path, theme: str = "li
     output.mkdir(parents=True, exist_ok=True)
     palette = _palette(colors)
     frames, durations, scene_durations = [], [], []
-    overview = Image.new("RGB", (WIDTH, HEIGHT * len(prepared)), colors["bg"])
+    overview = Image.new("RGB", (WIDTH, HEIGHT * len(prepared)), colors["paper"])
     try:
         for index, item in enumerate(prepared):
             is_chart = item["scene"]["layout"] == "chart"
@@ -641,8 +639,14 @@ def render_storyboard(storyboard: dict, output_dir: str | Path, theme: str = "li
                 finally:
                     image.close()
         gif_path = output / "animation.gif"
+        # Pillow bins nearby colors together. The clear corner identifies the
+        # canvas index in the single global table shared by all frames.
+        paper = frames[0].getpixel((0, 0))
+        rgb = frames[0].getpalette()
+        rgb[paper*3:paper*3+3] = ImageColor.getrgb(colors["paper"])
+        frames[0].putpalette(rgb)
         with gif_path.open("wb") as stream:
-            header, _ = GifImagePlugin.getheader(frames[0], info={"loop": 0, "background": 0})
+            header, _ = GifImagePlugin.getheader(frames[0], info={"loop": 0, "background": paper})
             for block in header:
                 stream.write(block)
             for frame, duration in zip(frames, durations):
